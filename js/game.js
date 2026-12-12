@@ -28,6 +28,7 @@ export function initGame() {
     const howto = document.querySelector('[data-howto]');
     const notes = [...document.querySelectorAll('[data-ab]')];
     const shots = [...document.querySelectorAll('[data-rv]')];
+    const tints = [...document.querySelectorAll('[data-tint]')];
     if (!hud || !lens || !toggle) return;
 
     const state = {
@@ -39,6 +40,9 @@ export function initGame() {
     const visible = new Set();
 
     hud.hidden = false;
+    // Ask for attention once, after the visitor has had time to read the hero.
+    const invite = setTimeout(() => hud.classList.add('is-inviting'), 3500);
+    const stopInvite = () => { clearTimeout(invite); hud.classList.remove('is-inviting'); };
     if (howto) howto.hidden = false;
     render();
 
@@ -81,7 +85,7 @@ export function initGame() {
                 else { visible.delete(entry.target); entry.target.classList.remove('is-lensed'); }
             });
         }, { rootMargin: '150px' });
-        [...notes, ...shots].forEach((el) => near.observe(el));
+        [...notes, ...shots, ...tints].forEach((el) => near.observe(el));
 
         // Like the game, RavenView pulses on its own: marked shots bloom once.
         const pulse = new IntersectionObserver((entries) => {
@@ -93,7 +97,7 @@ export function initGame() {
         }, { threshold: 0.6 });
         document.querySelectorAll('[data-rv-auto]').forEach((el) => pulse.observe(el));
     } else {
-        [...notes, ...shots].forEach((el) => visible.add(el));
+        [...notes, ...shots, ...tints].forEach((el) => visible.add(el));
     }
 
     function bloom(el) {
@@ -147,6 +151,7 @@ export function initGame() {
         if (on && state.closed) { say('Case closed. Nothing left to find.'); return; }
         if (on && state.meter < MIN_TO_START) { say('Recharging. Give it a second.'); return; }
         state.on = on;
+        stopInvite();
         root.classList.toggle('ravenview', on);
         toggle.setAttribute('aria-pressed', String(on));
         lens.hidden = !on;
@@ -173,7 +178,10 @@ export function initGame() {
         const tag = e.target.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target.isContentEditable) return;
         if (e.key === 'r' || e.key === 'R') setOn(!state.on);
-        else if (e.key === 'Escape' && state.on) setOn(false);
+        else if (e.key === 'Escape') {
+            if (state.on) setOn(false);
+            if (closedPanel && !closedPanel.hidden) closedPanel.hidden = true;
+        }
     });
     window.addEventListener('pointermove', (e) => {
         if (e.pointerType === 'touch') { state.touch = true; return; }
@@ -234,8 +242,16 @@ export function initGame() {
             const dist = Math.hypot(dx, dy);
             if (el.hasAttribute('data-ab')) {
                 if (dist < r * 0.45) find(el);
+            } else if (el.hasAttribute('data-tint')) {
+                if (dist < r * 0.8) { el.classList.add('is-lit'); visible.delete(el); }
             } else if (!el.classList.contains('is-revealed')) {
-                if (dist < r) {
+                if (dist === 0 && !state.touch) {
+                    // The lens centre crossed the shot: it is scanned and stays in colour.
+                    el.style.setProperty('--rv-x', `${state.x - box.left}px`);
+                    el.style.setProperty('--rv-y', `${state.y - box.top}px`);
+                    el.classList.remove('is-lensed');
+                    el.classList.add('is-revealed');
+                } else if (dist < r) {
                     el.style.setProperty('--rv-x', `${state.x - box.left}px`);
                     el.style.setProperty('--rv-y', `${state.y - box.top}px`);
                     el.classList.add('is-lensed');

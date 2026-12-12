@@ -554,3 +554,30 @@ kbd {
         animation: none;
     }
 }
+
+/* Words the lens lights up as it passes (not counted, they just stay lit). */
+.tint {
+    transition: color .25s, text-shadow .25s;
+}
+
+.tint.is-lit,
+.case-closed .tint {
+    color: var(--gold);
+    text-shadow: -1px 0 rgba(255, 40, 70, .35), 1px 0 rgba(60, 220, 255, .35);
+}
+
+/* The RavenView button asks for attention once, a few seconds in. */
+.hud.is-inviting .hud__rv {
+    animation: invite 1.2s ease-in-out 3;
+}
+
+@keyframes invite {
+    50% { border-color: var(--gold); color: var(--gold); box-shadow: 0 0 18px rgba(236, 178, 60, .5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hud.is-inviting .hud__rv {
+        animation: none;
+        border-color: var(--gold);
+    }
+}
