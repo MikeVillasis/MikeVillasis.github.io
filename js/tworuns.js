@@ -9,6 +9,7 @@ function initRuns(board) {
     const buttons = [...seg.querySelectorAll('[data-run]')];
     const panels = [...board.querySelectorAll('[data-run-panel]')];
     const runs = board.querySelector('.runs');
+    const loop = document.querySelector('[data-flow]');   // the six-step loop above the board
     let timer = 0;
 
     const show = (run, animate) => {
@@ -19,6 +20,7 @@ function initRuns(board) {
             panel.inert = !on;   // the hidden run is out of the tab order and the accessibility tree
         });
         board.dataset.showing = run;
+        if (loop) loop.dataset.showing = run;
         if (animate && !reducedMotion()) {
             // the game rewinds the scene between the two runs
             runs.classList.remove('is-rewinding');

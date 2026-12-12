@@ -335,6 +335,11 @@ tr:last-child td { border-bottom: 0; }
 .flow .st span { display: block; font-size: 13px; line-height: 1.4; color: var(--mid); margin-top: 4px; }
 .flow .st i { font: 500 10px var(--mono); letter-spacing: .14em; color: var(--dim); font-style: normal; }
 .flow .st.key { border-color: var(--gold); }
+/* the loop follows the run switch below it: Ma's steps in white, Martin's in gold */
+.flow[data-showing] .st { transition: border-color .3s, background-color .3s; }
+.flow[data-showing="ma"] .st[data-of="ma"] { border-color: #d5d8dc; background: var(--panel2); }
+.flow[data-showing="martin"] .st[data-of="martin"] { border-color: var(--gold); background: var(--panel2); }
+.flow[data-showing="martin"] .st[data-of="martin"] i { color: var(--gold); }
 
 .callout { border: 1px solid var(--gold); background: var(--panel); padding: 18px 18px 8px; margin: 22px 0 0; }
 .callout h3 { font-size: 22px; margin-bottom: 10px; }
@@ -598,6 +603,10 @@ footer::before { margin-bottom: 18px; width: 120px; }
 footer p { max-width: none; margin-bottom: 6px; }
 
 /* ---------- responsive ---------- */
+@media (max-width: 1100px) {
+    .jump span { display: none; }
+    .jump { padding: 0 8px 0 10px; }
+}
 @media (max-width: 1040px) {
     .hero { grid-template-columns: 1fr; padding-block: 26px 30px; }
     .hero::before { width: 100%; inset: 0; }

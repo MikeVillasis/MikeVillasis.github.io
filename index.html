@@ -450,9 +450,9 @@
                     <p class="mid small">Windows build on the page. Jam results not yet announced (as of December 2026).</p>
                 </div>
 
-                <!-- TRAILER. Paste the 11-character YouTube video ID into data-youtube-id below.
-                     While it still reads TRAILER_ID_HERE the block shows the poster and a link to itch.io.
-                     With an ID it becomes a click-to-load player (youtube-nocookie.com, nothing loads before the click). -->
+                <!-- TRAILER: paste the 11-character YouTube video ID into data-youtube-id on the next line.
+                     Until then the block shows the poster and a link to itch.io. With an ID it becomes a
+                     click-to-load player (youtube-nocookie.com; nothing loads before the click). -->
                 <figure class="trailer" data-trailer data-youtube-id="TRAILER_ID_HERE"
                     data-title="Detective Ma trailer">
                     <div class="trailer-frame">
@@ -475,18 +475,18 @@
                 <h3>One moment, two points of view</h3>
                 <p>Every Crime Scene is played twice, and the player's own run becomes the evidence the second
                     character investigates.</p>
-                <div class="flow">
-                    <div class="st"><i>01</i> <b>Investigate as Ma</b> <span>A black-and-white world. Find and inspect
+                <div class="flow" data-flow>
+                    <div class="st" data-of="ma"><i>01</i> <b>Investigate as Ma</b> <span>A black-and-white world. Find and inspect
                             evidence.</span></div>
-                    <div class="st"><i>02</i> <b>File his report</b> <span>Drag evidence onto his deduction board.</span>
+                    <div class="st" data-of="ma"><i>02</i> <b>File his report</b> <span>Drag evidence onto his deduction board.</span>
                     </div>
-                    <div class="st key"><i>03</i> <b>Rewind</b> <span>The scene runs back to its first second.</span>
+                    <div class="st key" data-of="rewind"><i>03</i> <b>Rewind</b> <span>The scene runs back to its first second.</span>
                     </div>
-                    <div class="st"><i>04</i> <b>Play it as Martin</b> <span>Your Ma run was recorded and replays beside
+                    <div class="st" data-of="martin"><i>04</i> <b>Play it as Martin</b> <span>Your Ma run was recorded and replays beside
                             you.</span></div>
-                    <div class="st"><i>05</i> <b>Look with RavenView</b> <span>Her glasses restore colour, on a limited
+                    <div class="st" data-of="martin"><i>05</i> <b>Look with RavenView</b> <span>Her glasses restore colour, on a limited
                             meter.</span></div>
-                    <div class="st"><i>06</i> <b>File her report</b> <span>The differences are the mystery.</span></div>
+                    <div class="st" data-of="martin"><i>06</i> <b>File her report</b> <span>The differences are the mystery.</span></div>
                 </div>
 
                 <!-- Interactive: the same three Crime Scenes as each character sees them. Without JS both runs show. -->
