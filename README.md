@@ -1,6 +1,6 @@
 # MikeVillasis.github.io
 
-Portfolio of Miguel "Mike" Villasis Miranda, Unreal Engine Tools & Pipeline Programmer,
+Portfolio of Miguel Villasis Miranda, Unreal Engine Tools & Pipeline Programmer,
 served by GitHub Pages at https://mikevillasis.github.io/.
 
 The design follows the Detective Ma game design document: the same colour tokens, the
