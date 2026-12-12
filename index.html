@@ -81,8 +81,8 @@
 
                 <p class="hero__open">Open to Unreal tools, editor and pipeline roles in games, animation and virtual
                     production. Vancouver or remote.</p>
-                <p class="ab ab--violet" data-ab tabindex="0"><span class="ab__tag">Trail</span> Mexico City, then
-                    Vancouver Film School in 2020, then Mainframe Studios since 2021.</p>
+                <p class="ab ab--violet" data-ab tabindex="0"><span class="ab__tag">Trail</span> Last seen: Mexico City,
+                    then Vancouver Film School in 2020, then Mainframe Studios since 2021.</p>
             </div>
 
             <figure class="idcard">
@@ -127,8 +127,9 @@
                     <span class="pin__text">Blender add-on: sketch to Unreal-ready mesh with LODs and collision.</span>
                 </a>
             </nav>
-            <p class="howto" data-howto hidden>This page is a crime scene. Press <kbd>R</kbd> or tap RavenView, then
-                sweep the lens over the page: eight notes are hidden in it.</p>
+            <p class="howto" data-howto hidden>This page is a crime scene: eight notes are hidden in it. Press
+                <kbd>R</kbd> or tap RavenView, sweep the lens until a smudge shows, and hold the lens still on it.
+                On a phone, drag the lens.</p>
         </section>
 
         <!-- EVIDENCE 01: PROFESSIONAL WORK -->
@@ -162,8 +163,8 @@
                     <p>Designed the C++ "Shot Container" data asset system that manages <span class="tint" data-tint>thousands of shots</span> per show. A
                         Python bridge caches external repo data in-engine, which removes repeated Python queries and
                         keeps the editor responsive.</p>
-                    <p class="ab ab--gold" data-ab tabindex="0"><span class="ab__tag">Clue</span> Thousands of shots
-                        per show, cached once instead of queried on every click.</p>
+                    <p class="ab ab--gold" data-ab tabindex="0"><span class="ab__tag">Clue</span> Motive: nobody waits
+                        on the editor. Thousands of shots per show, cached once instead of queried on every click.</p>
                 </li>
                 <li class="exhibit">
                     <h3>FBX imports, <span class="tint" data-tint>2× faster</span></h3>
@@ -185,8 +186,8 @@
                     <p>Rez, Batch and PowerShell environment wrappers, tool distribution, and custom Unreal Engine
                         source builds with C++ engine changes for Windows and Linux. Supports up to <span class="tint" data-tint>10+ artists</span> at a
                         time across Unreal, Blender, Substance Painter and Harmony.</p>
-                    <p class="ab ab--gold" data-ab tabindex="0"><span class="ab__tag">Clue</span> The same engine
-                        changes build for both Windows and Linux.</p>
+                    <p class="ab ab--gold" data-ab tabindex="0"><span class="ab__tag">Clue</span> The alibi checks out
+                        twice: the same engine changes build for both Windows and Linux.</p>
                 </li>
                 <li class="exhibit">
                     <h3>Technical contact for supervisors</h3>
@@ -244,8 +245,8 @@
                 <li class="credit credit--sealed">
                     <h3>Additional projects</h3>
                     <p class="credit__meta">Under NDA</p>
-                    <p class="ab ab--gold" data-ab tabindex="0"><span class="ab__tag">Clue</span> Every title on this
-                        board was made in Unreal Engine 5.</p>
+                    <p class="ab ab--gold" data-ab tabindex="0"><span class="ab__tag">Clue</span> Common thread: every
+                        title on this board was made in Unreal Engine 5.</p>
                 </li>
             </ul>
             <div class="trailer" data-youtube-stage hidden></div>
@@ -418,8 +419,8 @@
                         in the jam, and the reviews are kept with the design docs.</li>
                     <li><strong>Tests as the gate.</strong> <span class="tint" data-tint>More than 300 automation tests</span>, plus offscreen smoke runs
                         that load each level before packaging.
-                        <span class="ab ab--gold" data-ab tabindex="0"><span class="ab__tag">Clue</span> One packaged
-                            build crashed 9 times in 12 on entering the first scene. After the fix: 0 in 12.</span>
+                        <span class="ab ab--gold" data-ab tabindex="0"><span class="ab__tag">Clue</span> Before the gate, one
+                            packaged build crashed 9 times in 12 on entering the first scene. After the fix: 0 in 12.</span>
                     </li>
                     <li><strong>Isolated workspaces.</strong> Each agent worked in its own copy of the project with
                         its own editor, joined by three-way text merges. Binary assets are regenerated, never merged.
@@ -650,24 +651,29 @@
         </button>
         <div class="hud__meter" aria-hidden="true"><span data-rv-meter></span></div>
         <p class="hud__count" role="status">Deductions solved <span data-deductions-value>0/8</span></p>
-        <p class="hud__hint" data-hud-hint>Hidden notes are in this page. Look for them.</p>
+        <p class="hud__hint" data-hud-hint>Eight notes are hidden on this page. Press R to look.</p>
         <button class="hud__sound" type="button" data-sound-toggle aria-pressed="false">Sound off</button>
     </aside>
     <div class="closed" data-case-closed hidden role="status">
         <p class="stamp stamp--big">Case closed</p>
-        <p>All eight deductions solved. File your report:</p>
+        <p>Eight of eight. Subject: M. Villasis Miranda. The full case file is yours:</p>
         <p class="actions">
-            <a class="btn btn--clue" href="docs/MiguelVillasisResume.pdf" target="_blank" rel="noopener">Resume
-                (PDF)</a>
+            <a class="btn btn--clue" href="docs/MiguelVillasisResume.pdf" target="_blank" rel="noopener">Case file
+                (resume PDF)</a>
             <a class="btn" href="mailto:miguelvillasism@gmail.com">Email Mike</a>
-            <button class="btn" type="button" data-case-dismiss>Keep looking</button>
+            <button class="btn" type="button" data-case-dismiss>Close file</button>
         </p>
+        <p class="closed__secret"><span class="ab__tag">Off the record</span> That deleted 04:17 notification is
+            a real clue from Crime Scene 01 of Detective Ma. The rest of the case is <a
+                href="https://mikebellamy.itch.io/detective-ma" target="_blank" rel="noopener noreferrer">on
+                itch.io</a>.</p>
     </div>
 
     <footer class="footer">
         <p>© 2026 Miguel Villasis Miranda · Vancouver, BC · Updated December 2026</p>
-        <p>How to play: press R or tap RavenView, sweep the lens over the page, and find the eight hidden notes.
-            The meter drains while you look and refills when you stop.</p>
+        <p>How to play: press R or tap RavenView, sweep the lens (drag it on a phone) until a smudge shows, and
+            hold it still to read the note. Eight are hidden. The meter drains while you look and refills when you
+            stop.</p>
         <p>Detective Ma screenshots are from my own game. Street layouts in the game use map data ©
             OpenStreetMap contributors.</p>
     </footer>

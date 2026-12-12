@@ -1,15 +1,19 @@
 // The game layer: RavenView.
 // Toggle it (button or R) and a lens follows the pointer. Inside the lens,
-// colour returns to grey images and hidden notes ("aberrations") resolve.
-// Looking drains a meter; it refills when you stop and a little on each find.
-// Find every note and the case closes. On touch the lens sits mid-screen and
-// you scan by scrolling. Keyboard: Tab to a note to examine it.
+// colour returns to grey images. Hidden notes ("aberrations") only show as a
+// smudge when the lens is near them, and develop if you hold the lens still
+// on one. Looking drains a meter; it refills when you stop and a little on
+// each find. Find every note and the case closes.
+// On touch you drag the lens itself; the page still scrolls under it, but
+// nothing develops while it moves. Keyboard: Tab to a note to examine it.
 import { play, setSound } from './sound.js';
 
-const DRAIN_SECONDS = 20;   // full meter lasts this long
+const DRAIN_SECONDS = 18;   // full meter lasts this long
 const REGEN_SECONDS = 4;    // empty meter refills this fast
 const FIND_BONUS = 30;      // percent refilled per find
 const MIN_TO_START = 15;
+const SENSE = 2.4;          // smudges show within this many lens radii
+const DEVELOP_SECONDS = { mouse: 0.45, touch: 0.6 }; // hold still this long
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const noHover = window.matchMedia('(hover: none)');
@@ -34,14 +38,15 @@ export function initGame() {
     const state = {
         on: false, meter: 100, closed: false, touch: noHover.matches,
         x: window.innerWidth / 2, y: window.innerHeight * 0.45,
-        last: 0, raf: 0, found: new Set(),
+        last: 0, raf: 0, found: new Set(), scrolled: 0, drag: null, taught: false,
     };
+    const progress = new Map(); // note -> 0..1 developed
     const radius = () => (window.innerWidth < 720 ? 100 : 130);
     const visible = new Set();
 
     hud.hidden = false;
     // Ask for attention once, after the visitor has had time to read the hero.
-    const invite = setTimeout(() => hud.classList.add('is-inviting'), 3500);
+    const invite = setTimeout(() => hud.classList.add('is-inviting'), 2000);
     const stopInvite = () => { clearTimeout(invite); hud.classList.remove('is-inviting'); };
     if (howto) howto.hidden = false;
     render();
@@ -114,7 +119,17 @@ export function initGame() {
     function find(note) {
         if (state.found.has(note)) return;
         state.found.add(note);
+        progress.delete(note);
+        note.style.removeProperty('--near');
+        note.style.removeProperty('--dev');
         note.classList.add('is-found');
+        if (state.on) {
+            lens.classList.remove('is-hit');
+            void lens.offsetWidth;
+            lens.classList.add('is-hit');
+            lens.removeAttribute('data-label');
+            if (navigator.vibrate) navigator.vibrate(25);
+        }
         state.meter = Math.min(100, state.meter + FIND_BONUS);
         hud.classList.remove('is-bump');
         void hud.offsetWidth;
@@ -122,7 +137,7 @@ export function initGame() {
         play('find');
         const left = notes.length - state.found.size;
         if (left === 0) closeCase();
-        else say(left === 1 ? 'One note left.' : `${left} notes left. Smudges give them away.`);
+        else say(left === 1 ? 'One note left.' : `${left} notes left.`);
         render();
     }
     notes.forEach((note) => {
@@ -134,11 +149,22 @@ export function initGame() {
     function closeCase() {
         state.closed = true;
         root.classList.add('case-closed');
+        const wasOn = state.on;
         setOn(false, true);
+        // Colour comes back as a ring from wherever the case was cracked.
+        if (wasOn && !reduceMotion.matches) {
+            lens.hidden = false;
+            lens.classList.add('is-burst');
+            lens.addEventListener('animationend', () => {
+                lens.hidden = true;
+                lens.classList.remove('is-burst');
+            }, { once: true });
+        }
         say('Case closed. Colour is back for good.');
         if (closedNote) closedNote.hidden = false;
         if (closedPanel) {
             closedPanel.hidden = false;
+            closedPanel.querySelector('a')?.focus({ preventScroll: true });
             closedPanel.querySelector('[data-case-dismiss]')?.addEventListener('click', () => {
                 closedPanel.hidden = true;
             }, { once: true });
@@ -155,12 +181,16 @@ export function initGame() {
         root.classList.toggle('ravenview', on);
         toggle.setAttribute('aria-pressed', String(on));
         lens.hidden = !on;
+        lens.classList.toggle('is-touch', state.touch);
         if (on) {
             if (state.touch) centreLens();
-            say(state.touch ? 'Scroll to scan. Smudges hide notes.' : 'Sweep the lens. Smudges hide notes.');
+            if (state.touch && !state.taught) lens.dataset.label = 'Drag me. Hold still on a smudge.';
+            say(state.touch ? 'Drag the lens. Hold it still on a smudge.' : 'Sweep the lens. Hold it still on a smudge.');
             if (!quiet) play('on');
         } else {
             shots.forEach((el) => el.classList.remove('is-lensed'));
+            notes.forEach((el) => { el.style.removeProperty('--near'); el.style.removeProperty('--dev'); });
+            progress.clear();
             if (!quiet) play(state.meter <= 0 ? 'empty' : 'off');
             if (!state.closed) say(state.meter <= 0 ? 'Meter empty. Recharging.' : 'Press R to look again.');
         }
@@ -193,6 +223,25 @@ export function initGame() {
         if (e.pointerType === 'touch' && !state.touch) { state.touch = true; centreLens(); }
     }, { passive: true });
     window.addEventListener('resize', () => { if (state.touch) centreLens(); });
+    window.addEventListener('scroll', () => { state.scrolled = performance.now(); }, { passive: true });
+
+    // Touch: grab the lens and drag it. Touches elsewhere still scroll the page.
+    lens.addEventListener('pointerdown', (e) => {
+        if (!state.on) return;
+        state.drag = { id: e.pointerId, dx: state.x - e.clientX, dy: state.y - e.clientY };
+        lens.setPointerCapture(e.pointerId);
+        lens.classList.add('is-held');
+        state.taught = true;
+    });
+    lens.addEventListener('pointermove', (e) => {
+        if (!state.drag || e.pointerId !== state.drag.id) return;
+        const r = radius() * 0.5;
+        state.x = Math.min(window.innerWidth - r, Math.max(r, e.clientX + state.drag.dx));
+        state.y = Math.min(window.innerHeight - r, Math.max(r, e.clientY + state.drag.dy));
+    });
+    const release = () => { state.drag = null; lens.classList.remove('is-held'); };
+    lens.addEventListener('pointerup', release);
+    lens.addEventListener('pointercancel', release);
 
     if (soundBtn) {
         soundBtn.addEventListener('click', () => {
@@ -223,13 +272,18 @@ export function initGame() {
             if (state.meter === 100 && !state.closed && state.found.size < notes.length) say('Press R to look again.');
         }
 
-        if (state.on) scan();
+        if (state.on) scan(dt);
         render();
         if (state.on || (state.meter < 100 && !state.closed)) state.raf = requestAnimationFrame(frame);
     }
 
-    function scan() {
+    function scan(dt) {
         const r = radius();
+        // On touch nothing develops while the page is moving under the lens.
+        const steady = !state.touch || performance.now() - state.scrolled > 150;
+        const rate = 1 / DEVELOP_SECONDS[state.touch ? 'touch' : 'mouse'];
+        let warm = 0;
+        let dev = 0;
         lens.style.setProperty('--lens-r', `${r}px`);
         root.style.setProperty('--lens-r', `${r}px`);
         lens.style.transform = `translate3d(${state.x - r}px, ${state.y - r}px, 0)`;
@@ -241,7 +295,16 @@ export function initGame() {
             const dy = Math.max(box.top - state.y, 0, state.y - box.bottom);
             const dist = Math.hypot(dx, dy);
             if (el.hasAttribute('data-ab')) {
-                if (dist < r * 0.45) find(el);
+                if (state.found.has(el)) return;
+                const near = Math.max(0, 1 - dist / (r * SENSE));
+                let p = progress.get(el) || 0;
+                p = dist < r * 0.45 && steady ? p + rate * dt : Math.max(0, p - rate * dt * 2);
+                progress.set(el, p);
+                warm = Math.max(warm, near);
+                dev = Math.max(dev, p);
+                el.style.setProperty('--near', near.toFixed(3));
+                el.style.setProperty('--dev', Math.min(1, p).toFixed(3));
+                if (p >= 1) find(el);
             } else if (el.hasAttribute('data-tint')) {
                 if (dist < r * 0.8) { el.classList.add('is-lit'); visible.delete(el); }
             } else if (!el.classList.contains('is-revealed')) {
@@ -260,5 +323,7 @@ export function initGame() {
                 }
             }
         });
+        lens.style.setProperty('--warm', warm.toFixed(3));
+        lens.style.setProperty('--dev', Math.min(1, dev).toFixed(3));
     }
 }

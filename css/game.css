@@ -167,15 +167,11 @@ kbd {
     user-select: none;
 }
 
-/* With RavenView on, an unread note shows as a smudge of its colour. */
+/* With RavenView on, an unread note near the lens shows as a smudge of its
+   colour (--near, 0..1) and develops while the lens is held on it (--dev). */
 .ravenview .ab:not(.is-found) {
-    opacity: .5;
-    animation: smudge 1.6s ease-in-out infinite alternate;
-}
-
-@keyframes smudge {
-    from { opacity: .4; filter: blur(6px); }
-    to { opacity: .8; filter: blur(4px); }
+    opacity: max(calc(var(--near, 0) * .95), var(--dev, 0));
+    filter: blur(calc(7px - var(--dev, 0) * 6px));
 }
 
 .js .ab.is-found {
@@ -214,6 +210,72 @@ kbd {
 
 @keyframes lens-in {
     from { opacity: 0; scale: .4; }
+}
+
+/* Warmer when a note is near: the rim glows. */
+.lens {
+    border-color: rgba(255, 220, 140, calc(.55 + var(--warm, 0) * .45));
+    box-shadow:
+        0 0 0 2px rgba(255, 40, 70, .5),
+        inset 0 0 0 2px rgba(60, 220, 255, .5),
+        0 0 calc(24px + var(--warm, 0) * 40px) rgba(236, 178, 60, calc(.15 + var(--warm, 0) * .45));
+}
+
+/* Develop ring: fills while the lens is held on a note. */
+.lens::after {
+    content: "";
+    position: absolute;
+    inset: -7px;
+    border-radius: 50%;
+    background: conic-gradient(var(--gold) calc(var(--dev, 0) * 360deg), transparent 0);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+}
+
+.lens.is-hit {
+    animation: lens-hit .35s ease-out;
+}
+
+@keyframes lens-hit {
+    0% { background-color: rgba(255, 230, 170, .25); scale: 1.08; }
+    100% { background-color: transparent; scale: 1; }
+}
+
+/* Case closed: colour returns as a ring from the lens. */
+.lens.is-burst {
+    animation: lens-burst .9s cubic-bezier(.2, .7, .3, 1) forwards;
+}
+
+@keyframes lens-burst {
+    0% { scale: 1; opacity: 1; }
+    100% { scale: 14; opacity: 0; border-width: .5px; }
+}
+
+/* On touch the lens is a thing you grab and drag. */
+.lens.is-touch {
+    pointer-events: auto;
+    touch-action: none;
+    cursor: grab;
+}
+
+.lens.is-held {
+    border-style: dashed;
+}
+
+.lens[data-label]::before {
+    content: attr(data-label);
+    position: absolute;
+    top: calc(100% + .6rem);
+    left: 50%;
+    width: max-content;
+    max-width: 14rem;
+    padding: .3rem .55rem;
+    transform: translateX(-50%);
+    background: rgba(12, 12, 14, .94);
+    border: 1px solid var(--gold);
+    color: var(--ink);
+    font: .75rem/1.4 var(--mono);
+    text-align: center;
 }
 
 .ravenview body {
@@ -384,6 +446,27 @@ kbd {
     margin-top: .9rem;
 }
 
+.closed:not([hidden]) {
+    animation: closed-thud .3s .32s ease-out;
+}
+
+/* The stamp lands and the file shakes once. */
+@keyframes closed-thud {
+    25% { translate: -4px 2px; }
+    50% { translate: 3px -1px; }
+    75% { translate: -1px 1px; }
+}
+
+.closed__secret {
+    font: .75rem/1.5 var(--mono);
+    color: var(--muted);
+    text-align: left;
+}
+
+.closed__secret .ab__tag {
+    color: var(--red);
+}
+
 .closed .actions {
     justify-content: center;
     margin-top: 1rem;
@@ -448,6 +531,7 @@ kbd {
     }
 
     .ravenview .hud__hint,
+    .hud.is-inviting .hud__hint,
     .hud:hover .hud__hint,
     .hud:focus-within .hud__hint,
     .hud.is-bump .hud__hint {
@@ -511,16 +595,23 @@ kbd {
         display: none;
     }
 
+    .ravenview .hud__hint {
+        display: block;
+        grid-row: 3;
+        font-size: .6875rem;
+    }
+
     .hud__rv kbd {
         display: none;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .ravenview .ab:not(.is-found),
     .js .ab.is-found,
     .lens,
-    .stamp--big {
+    .lens.is-hit,
+    .stamp--big,
+    .closed {
         animation: none;
     }
 }

@@ -26,16 +26,23 @@ The page is also a small game. It is a layer on top: name, title, best work, res
 contact are above the fold and need no interaction.
 
 1. Press `R` or the **RavenView** button. A lens appears.
-2. Sweep the lens over the page (on a phone it sits mid-screen: scroll to scan). Inside
-   the lens, colour comes back to grey images. Hidden notes show up as coloured smudges
-   and resolve when the lens reaches them.
-3. Looking drains a meter. It refills when RavenView is off, and a little on every find.
-4. Find all eight notes ("Deductions solved 8/8") and the case closes: the page keeps its
-   colour and you get the resume and contact call to action.
+2. Sweep the lens over the page. Inside it, colour comes back to grey images. Hidden notes
+   only show as a coloured smudge when the lens is near one.
+3. Hold the lens still on a smudge: a ring fills round the lens and the note develops.
+   On a phone, drag the lens itself (the page still scrolls with your other touches, but
+   nothing develops while the page is moving).
+4. Looking drains a meter (about 18 s). It refills when RavenView is off, and 30% on
+   every find, so turn it off while you travel and on when you want to look.
+5. Find all eight notes ("Deductions solved 8/8") and the case closes: colour floods back
+   from the lens, the page keeps it, and the panel offers the case file (the resume),
+   contact, and one off-the-record note.
 
 Keyboard: `R` toggles, `Esc` turns it off, and tabbing to a note examines it. Sound is off
 until you turn it on. With reduced motion the game still works, without animation. With
 JS off the notes are simply visible.
+
+Tuning lives at the top of `js/game.js` (drain, refill, find bonus, how far smudges show,
+how long to hold).
 
 To add a note, put `class="ab ab--gold" data-ab tabindex="0"` on an element (or
 `ab--violet` / `ab--red`). The counter picks it up; also update the "eight" wording in
