@@ -33,34 +33,62 @@
     <link rel="preload" href="assets/fonts/noto-sans-tc-sign-700.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/site.css">
+    <!-- Everything below is an enhancement: with scripts off the page still shows all of its content. -->
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="modulepreload" href="js/details.js">
+    <link rel="modulepreload" href="js/graph.js">
+    <link rel="modulepreload" href="js/tworuns.js">
+    <link rel="modulepreload" href="js/stepper.js">
+    <link rel="modulepreload" href="js/trailer.js">
+    <link rel="modulepreload" href="js/palette.js">
     <script type="module" src="js/main.js"></script>
 </head>
 
 <body>
     <a class="skip" href="#main">Skip to content</a>
 
-    <div class="wrap">
+    <!-- TOP BAR: section tabs, the jump palette and the resume, always in reach -->
+    <header class="bar">
+        <div class="wrap bar-in">
+            <a class="mark" href="#top" aria-label="Miguel Villasis Miranda, back to top">MV</a>
+            <nav class="tabs" aria-label="Sections">
+                <a href="#work"><span class="n">01</span>Work</a>
+                <a href="#credits"><span class="n">02</span>Credits</a>
+                <a href="#detective-ma"><span class="n">03</span>Detective Ma</a>
+                <a href="#sketch-to-mesh"><span class="n">04</span>Sketch to Mesh</a>
+                <a href="#earlier"><span class="n">05</span>Earlier</a>
+                <a href="#skills"><span class="n">06</span>Skills</a>
+                <a href="#contact"><span class="n">07</span>Contact</a>
+            </nav>
+            <button class="jump" type="button" data-palette-open aria-haspopup="dialog" hidden>
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                    <circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+                    <path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+                <span>Jump to</span><kbd aria-hidden="true">/</kbd>
+            </button>
+            <a class="bar-resume" href="docs/MiguelVillasisResume.pdf" target="_blank" rel="noopener">Resume</a>
+        </div>
+    </header>
 
-        <!-- MASTHEAD: everything a 30-second reader needs -->
-        <header class="mast" id="top">
-            <div class="id">
+    <!-- HERO: everything a 30-second reader needs -->
+    <div class="wrap hero" id="top">
+        <div class="hero-main">
+            <div class="hero-id">
                 <div class="sign" aria-hidden="true">OPEN</div>
-                <div>
-                    <p class="eyebrow">Portfolio · Vancouver, BC · Open to work</p>
-                    <h1 class="neon-name">Miguel <span>Villasis</span> Miranda</h1>
-                    <p class="role">Unreal Engine Tools &amp; Pipeline Programmer</p>
+                <div class="hero-text">
+                    <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span class="wide">Portfolio · </span>Vancouver, BC · Open to work</p>
+                    <h1 class="neon-name"><span>Miguel</span> <span class="alt">Villasis</span>
+                        <span>Miranda</span></h1>
                 </div>
             </div>
-            <img class="face" src="assets/img/profile-320.webp" width="320" height="320"
-                alt="Portrait of Miguel Villasis Miranda">
-        </header>
-
-        <section class="intro" aria-label="Summary">
+            <p class="role">Unreal Engine Tools &amp; Pipeline Programmer</p>
             <p class="lede"><strong>6 years in UE5 production.</strong> I build editor tools, engine extensions and
-                DCC-to-engine pipelines in C++, Slate and Python for Netflix animated series at Mainframe Studios.</p>
+                DCC-to-engine pipelines in C++, Slate and Python for Netflix animated series at Mainframe
+                Studios.</p>
             <ul class="actions" aria-label="Resume and contact">
-                <li><a class="btn btn-main" href="docs/MiguelVillasisResume.pdf" target="_blank" rel="noopener">Resume
-                        (PDF)</a></li>
+                <li class="first"><a class="btn btn-main" href="docs/MiguelVillasisResume.pdf" target="_blank"
+                        rel="noopener">Resume (PDF)</a></li>
                 <li><a class="btn" href="https://www.linkedin.com/in/miguel-villasismiranda/" target="_blank"
                         rel="noopener noreferrer">LinkedIn</a></li>
                 <li><a class="btn" href="mailto:miguelvillasism@gmail.com">Email</a></li>
@@ -69,196 +97,387 @@
                 <li><a class="btn" href="https://github.com/MikeVillasis" target="_blank"
                         rel="noopener noreferrer">GitHub</a></li>
             </ul>
-            <dl class="facts">
+            <a class="teaser" href="#pipeline-title">
+                <span class="teaser-k">The pipeline my tools run on</span>
+                <span class="chain"><span>Maya · Blender · Nuke · Gaffer</span><span>USD / FBX</span><span
+                        class="cs">Unreal Engine</span><span>Movie Render Queue</span></span>
+            </a>
+        </div>
+
+        <!-- The key facts, laid out like an Unreal Details panel. Search and collapse arrive with JS. -->
+        <aside class="details" aria-label="Key facts, shown as an Unreal Engine Details panel" data-details>
+            <div class="dp-tabs">
+                <span class="dp-tab">
+                    <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+                        <path d="M2 3.5h12M2 8h12M2 12.5h12" stroke="currentColor" stroke-width="1.6"
+                            stroke-linecap="round" />
+                    </svg>Details</span>
+                <span class="dp-note" data-dp-count></span>
+            </div>
+            <div class="dp-object">
+                <img class="dp-thumb" src="assets/img/profile-320.webp" width="320" height="320"
+                    alt="Portrait of Miguel Villasis Miranda">
+                <p><b>MiguelVillasisMiranda</b><span>Tools &amp; Pipeline Programmer</span></p>
+                <span class="dp-flag">Open to work</span>
+            </div>
+            <div class="dp-search" data-dp-search hidden>
+                <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+                    <circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+                    <path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+                <input type="search" placeholder="Search" aria-label="Filter these facts" autocomplete="off"
+                    spellcheck="false">
+            </div>
+            <div class="dp-body">
+                <section class="dp-cat">
+                    <p class="dp-head">Role</p>
+                    <dl>
+                        <div class="dp-row">
+                            <dt>Title</dt>
+                            <dd><span class="dp-field">Game Engine Pipeline TD</span></dd>
+                        </div>
+                        <div class="dp-row">
+                            <dt>Studio</dt>
+                            <dd><span class="dp-field">Mainframe Studios, Vancouver</span></dd>
+                        </div>
+                        <div class="dp-row">
+                            <dt>Years in UE5 production</dt>
+                            <dd><span class="dp-field dp-num">6</span></dd>
+                        </div>
+                    </dl>
+                </section>
+                <section class="dp-cat">
+                    <p class="dp-head">Credits</p>
+                    <dl>
+                        <div class="dp-row dp-arr">
+                            <dt>Shipped titles</dt>
+                            <dd>5 array elements <span class="dp-dim">+ projects under NDA</span></dd>
+                        </div>
+                        <div class="dp-row dp-el">
+                            <dt>Index [0]</dt>
+                            <dd>Unicorn Academy S1 &amp; S2 <span class="dp-dim">Netflix</span></dd>
+                        </div>
+                        <div class="dp-row dp-el">
+                            <dt>Index [1]</dt>
+                            <dd>Barbie and Stacie to the Rescue <span class="dp-dim">Netflix</span></dd>
+                        </div>
+                        <div class="dp-row dp-el">
+                            <dt>Index [2]</dt>
+                            <dd>Barbie: It Takes Two <span class="dp-dim">Netflix</span></dd>
+                        </div>
+                        <div class="dp-row dp-el">
+                            <dt>Index [3]</dt>
+                            <dd>Super Kitties S3</dd>
+                        </div>
+                        <div class="dp-row dp-el">
+                            <dt>Index [4]</dt>
+                            <dd>Xbox × Mattel Brick Shop <span class="dp-dim">launch trailer</span></dd>
+                        </div>
+                    </dl>
+                </section>
+                <section class="dp-cat">
+                    <p class="dp-head">Stack</p>
+                    <dl>
+                        <div class="dp-row">
+                            <dt>Languages</dt>
+                            <dd><span class="dp-chip">C++17</span><span class="dp-chip">Python</span><span
+                                    class="dp-chip">C#</span></dd>
+                        </div>
+                        <div class="dp-row">
+                            <dt>Unreal Engine 5</dt>
+                            <dd><span class="dp-chip">Slate</span><span class="dp-chip">UMG</span><span
+                                    class="dp-chip">Sequencer</span><span class="dp-chip">MRQ</span></dd>
+                        </div>
+                        <div class="dp-row">
+                            <dt>Pipeline</dt>
+                            <dd><span class="dp-chip">USD</span><span class="dp-chip">FBX</span><span
+                                    class="dp-chip">Rez</span><span class="dp-chip">Perforce</span></dd>
+                        </div>
+                    </dl>
+                </section>
+                <section class="dp-cat">
+                    <p class="dp-head">Availability</p>
+                    <dl>
+                        <div class="dp-row">
+                            <dt>Open to work</dt>
+                            <dd><span class="dp-check" aria-hidden="true"></span><span class="vh">Yes</span></dd>
+                        </div>
+                        <div class="dp-row">
+                            <dt>Looking for</dt>
+                            <dd><span class="dp-field">Unreal tools, editor and pipeline roles</span></dd>
+                        </div>
+                        <div class="dp-row">
+                            <dt>Where</dt>
+                            <dd><span class="dp-field">Vancouver or remote</span></dd>
+                        </div>
+                    </dl>
+                </section>
+                <p class="dp-empty" data-dp-empty hidden>No facts match that search.</p>
+            </div>
+        </aside>
+    </div>
+
+    <main id="main" class="wrap">
+
+        <!-- 01 WORK -->
+        <section class="block" id="work" aria-labelledby="work-title">
+            <h2 class="neon neon-gold" id="work-title">Professional work</h2>
+            <p class="lede">Mainframe Studios, Vancouver. I own the studio's Windows pipeline end to end, from
+                custom engine builds to the tools artists open every day.</p>
+
+            <div class="two">
                 <div>
-                    <dt>Now</dt>
-                    <dd>Game Engine Pipeline TD, Mainframe Studios</dd>
+                    <h4>Sep 2022 to present</h4>
+                    <h3>Game Engine Pipeline TD</h3>
+                    <p class="mid">Mainframe Studios. Primary technical contact for show supervisors.</p>
                 </div>
                 <div>
-                    <dt>Credits</dt>
-                    <dd>Unicorn Academy, Barbie, Super Kitties</dd>
+                    <h4>Jan 2021 to Aug 2022</h4>
+                    <h3>UE Jr Pipeline TD</h3>
+                    <p class="mid">Mainframe Studios. UE tools and plugins in C++, Python and Blueprints: AI-driven
+                        traffic for a large city environment, automatic turntable levels, layout folder setup.</p>
                 </div>
-                <div>
-                    <dt>Stack</dt>
-                    <dd>C++, Slate, Python, USD, FBX</dd>
+            </div>
+
+            <h3 id="pipeline-title">The pipeline, and where my tools sit in it</h3>
+            <p class="mid">Studio tools are under NDA, so this is a diagram and not a screenshot. The numbers match
+                the eight notes underneath.</p>
+
+            <!-- Signature piece: a node graph of the DCC-to-render pipeline.
+                 Nodes with data-tool are things Miguel built or owns; data-wires is "from>to:tools" (<> is two-way). -->
+            <div class="graph" data-graph aria-labelledby="pipeline-title">
+                <div class="g-bar">
+                    <span class="g-title">
+                        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+                            <rect x="1" y="2" width="5" height="4" rx="1" fill="none" stroke="currentColor"
+                                stroke-width="1.4" />
+                            <rect x="10" y="10" width="5" height="4" rx="1" fill="none" stroke="currentColor"
+                                stroke-width="1.4" />
+                            <path d="M6 4h2.5v8H10" fill="none" stroke="currentColor" stroke-width="1.4" />
+                        </svg>Pipeline graph</span>
+                    <span class="g-legend"><i class="k-own"></i>Built or owned by me<i class="k-app"></i>Studio
+                        software</span>
+                    <span class="g-step" data-g-step hidden>
+                        <button type="button" data-g-prev aria-label="Previous tool">
+                            <svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true">
+                                <path d="M7 1 3 5l4 4" fill="none" stroke="currentColor" stroke-width="1.8" />
+                            </svg></button>
+                        <span data-g-count>Step through</span>
+                        <button type="button" data-g-next aria-label="Next tool">
+                            <svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true">
+                                <path d="m3 1 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" />
+                            </svg></button>
+                    </span>
                 </div>
-                <div>
-                    <dt>Looking for</dt>
-                    <dd>Unreal tools, editor and pipeline roles. Vancouver or remote</dd>
+
+                <div class="g-canvas" data-g-canvas
+                    data-wires="maya>usd:usd,slate; blender>usd:usd,slate; nuke<>usd:usd; gaffer<>usd:usd; usd>slate:usd,fbx,slate; slate>shots:slate,shots; shots>seq:shots,mrq; seq>mrq:mrq">
+                    <svg class="g-wires" aria-hidden="true" focusable="false"></svg>
+
+                    <div class="g-lane g-dcc">
+                        <p class="g-label">DCCs</p>
+                        <div class="g-stack">
+                            <span class="g-node g-app" data-node="maya" data-lit="usd slate">Maya</span>
+                            <span class="g-node g-app" data-node="blender" data-lit="usd slate">Blender</span>
+                            <span class="g-node g-app" data-node="nuke" data-lit="usd">Nuke</span>
+                            <span class="g-node g-app" data-node="gaffer" data-lit="usd">Gaffer</span>
+                        </div>
+                    </div>
+
+                    <div class="g-lane g-inter">
+                        <p class="g-label">Interchange</p>
+                        <div class="g-stack g-joined">
+                            <span class="g-node g-own" data-node="usd" data-tool="usd" data-lit="usd"><i
+                                    class="g-n">04</i><b>USD / FBX</b><span>Importers and exporters, matrix
+                                    conversion</span></span>
+                            <span class="g-node g-own" data-node="fbx" data-tool="fbx" data-lit="fbx"><i
+                                    class="g-n">03</i><b>FBX backgrounds</b><span>Imports 2× faster</span></span>
+                        </div>
+                    </div>
+
+                    <div class="g-lane g-engine" data-node="engine" data-lit="engine">
+                        <p class="g-label"><span class="g-frame-title" data-tool="engine"><i
+                                    class="g-n">06</i>Unreal Engine 5 · custom source build</span></p>
+                        <div class="g-row">
+                            <span class="g-node g-own" data-node="slate" data-tool="slate" data-lit="slate engine"><i
+                                    class="g-n">01</i><b>Import tools</b><span>Slate/C++ UI framework</span></span>
+                            <span class="g-node g-own" data-node="shots" data-tool="shots" data-lit="shots engine"><i
+                                    class="g-n">02</i><b>Shot Container</b><span>C++ data assets, Python
+                                    bridge</span></span>
+                            <span class="g-node g-own" data-node="seq" data-tool="mrq" data-lit="mrq engine"><i
+                                    class="g-n">05</i><b>Level Sequence</b><span>Automated from import</span></span>
+                        </div>
+                    </div>
+
+                    <div class="g-lane g-render">
+                        <p class="g-label">Render</p>
+                        <div class="g-stack">
+                            <span class="g-node g-own" data-node="mrq" data-tool="mrq" data-lit="mrq"><i
+                                    class="g-n">05</i><b>Movie Render Queue</b><span>Automated, pipeline
+                                    extended</span></span>
+                        </div>
+                    </div>
+
+                    <div class="g-rail">
+                        <p class="g-label">Underneath all of it</p>
+                        <div class="g-row">
+                            <span class="g-node g-own" data-node="env" data-tool="env" data-lit="env"><i
+                                    class="g-n">07</i><b>Windows pipeline</b><span>Rez, Batch and PowerShell wrappers,
+                                    tool distribution, packaging</span></span>
+                            <span class="g-node g-own" data-node="vcs" data-tool="vcs" data-lit="vcs"><i
+                                    class="g-n">08</i><b>Perforce and ShotGrid</b><span>Integrated with
+                                    Unreal</span></span>
+                        </div>
+                    </div>
                 </div>
-            </dl>
+
+                <p class="g-status" data-g-status aria-live="polite" hidden></p>
+            </div>
+
+            <ol class="tools" data-tools>
+                <li class="tool" data-tool="slate">
+                    <h3><span class="t-n">01</span>Slate/C++ UI framework</h3>
+                    <p>A native Slate/C++ framework that replaces UMG and Blueprint tool UIs ahead of UE6. It
+                        hosts <span class="gold">every shot and set-section import tool</span> for Maya and Blender
+                        publishes.</p>
+                </li>
+                <li class="tool" data-tool="shots">
+                    <h3><span class="t-n">02</span>Shot Container data assets</h3>
+                    <p>A C++ data asset system managing <span class="gold">thousands of shots per show</span>. A
+                        Python bridge caches external repo data in-engine once, so the editor stays responsive.</p>
+                </li>
+                <li class="tool" data-tool="fbx">
+                    <h3><span class="t-n">03</span>FBX imports, 2× faster</h3>
+                    <p>Made large FBX background imports <span class="gold">twice as fast</span>, cutting import
+                        time in half for environment artists.</p>
+                </li>
+                <li class="tool" data-tool="usd">
+                    <h3><span class="t-n">04</span>USD and FBX importers</h3>
+                    <p>Importers and exporters with coordinate-system and matrix conversions between Maya, Nuke,
+                        Gaffer and Unreal, so scene layout survives every hand-off.</p>
+                </li>
+                <li class="tool" data-tool="mrq">
+                    <h3><span class="t-n">05</span>Sequencer and Movie Render Queue</h3>
+                    <p>Automated Level Sequence and Movie Render Queue workflows from import to render (C++,
+                        Python, Blueprints), and extended Movie Render Pipeline.</p>
+                </li>
+                <li class="tool" data-tool="engine">
+                    <h3><span class="t-n">06</span>Custom engine builds</h3>
+                    <p>Custom Unreal Engine source builds with C++ engine changes, for Windows and Linux.</p>
+                </li>
+                <li class="tool" data-tool="env">
+                    <h3><span class="t-n">07</span>Windows pipeline, end to end</h3>
+                    <p>Rez, Batch and PowerShell wrappers, tool distribution and packaging, plus Blender and
+                        Substance Painter tools. Supports up to 10+ artists at a time.</p>
+                </li>
+                <li class="tool" data-tool="vcs">
+                    <h3><span class="t-n">08</span>Perforce, ShotGrid and support</h3>
+                    <p>Integrated Perforce and ShotGrid with Unreal, and wrote the tool documentation artists
+                        use. Primary technical contact for show supervisors.</p>
+                </li>
+            </ol>
+            <p class="mid small">I am happy to walk through the architecture of any of these in an interview.</p>
         </section>
 
-        <nav class="tabs" aria-label="Sections">
-            <a href="#work"><span class="n">01</span>Work</a>
-            <a href="#credits"><span class="n">02</span>Credits</a>
-            <a href="#detective-ma"><span class="n">03</span>Detective Ma</a>
-            <a href="#sketch-to-mesh"><span class="n">04</span>Sketch to Mesh</a>
-            <a href="#earlier"><span class="n">05</span>Earlier</a>
-            <a href="#skills"><span class="n">06</span>Skills</a>
-            <a href="#contact"><span class="n">07</span>Contact</a>
-            <a class="tabs-resume" href="docs/MiguelVillasisResume.pdf" target="_blank" rel="noopener">Resume</a>
-        </nav>
+        <!-- 02 CREDITS -->
+        <section class="block" id="credits" aria-labelledby="credits-title">
+            <h2 class="neon neon-pink" id="credits-title">Credits</h2>
+            <p>Role on every title: <strong>Game Engine Pipeline Developer</strong>, Unreal Engine 5.
+                <a href="https://www.imdb.com/name/nm13754785/" target="_blank" rel="noopener noreferrer">Full list
+                    on IMDb</a>.</p>
+            <div class="tw">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Title</th>
+                            <th scope="col">Release</th>
+                            <th scope="col">Watch</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Unicorn Academy</td>
+                            <td>Seasons 1 and 2 · Netflix</td>
+                            <td><a href="https://www.youtube.com/watch?v=mkEA_y_cQD4" target="_blank"
+                                    rel="noopener noreferrer">Trailer</a></td>
+                        </tr>
+                        <tr>
+                            <td>Barbie and Stacie to the Rescue</td>
+                            <td>Netflix</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Barbie: It Takes Two</td>
+                            <td>Netflix</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Super Kitties</td>
+                            <td>Season 3</td>
+                            <td><a href="https://www.youtube.com/watch?v=wfpB6ba8oA4" target="_blank"
+                                    rel="noopener noreferrer">Trailer</a></td>
+                        </tr>
+                        <tr>
+                            <td>Xbox × Mattel Brick Shop</td>
+                            <td>Launch trailer</td>
+                            <td><a href="https://x.com/XBOX/status/2090121700155244948" target="_blank"
+                                    rel="noopener noreferrer">On X</a></td>
+                        </tr>
+                        <tr>
+                            <td class="mid">Additional projects</td>
+                            <td>Under NDA</td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
-        <main id="main">
-
-            <!-- 01 WORK -->
-            <section class="block" id="work" aria-labelledby="work-title">
-                <h2 class="neon neon-gold" id="work-title">Professional work</h2>
-                <p class="lede">Mainframe Studios, Vancouver. I own the studio's Windows pipeline end to end, from
-                    custom engine builds to the tools artists open every day.</p>
-
-                <div class="two">
-                    <div>
-                        <h4>Sep 2022 to present</h4>
-                        <h3>Game Engine Pipeline TD</h3>
-                        <p class="mid">Mainframe Studios</p>
+        <!-- 03 DETECTIVE MA -->
+        <section class="block" id="detective-ma" aria-labelledby="dm-title">
+            <div class="dm-top">
+                <div>
+                    <div class="headrow">
+                        <div class="sign sign-sm" lang="zh-Hant" aria-hidden="true">馬探長</div>
+                        <div>
+                            <p class="eyebrow">Featured project · Solo entry (as Team GLG) · Epic AI MegaJam · Nov 12
+                                to 15, 2026</p>
+                            <h2 class="neon neon-jade" id="dm-title">Detective Ma</h2>
+                        </div>
                     </div>
-                    <div>
-                        <h4>Jan 2021 to Aug 2022</h4>
-                        <h3>UE Jr Pipeline TD</h3>
-                        <p class="mid">Mainframe Studios</p>
-                    </div>
+                    <p class="lede">A noir first-person detective shooter set in Vancouver, 2133, built in Unreal
+                        Engine 5.9.</p>
+                    <p class="quote">You play the same minutes twice. The second time you can see.</p>
+                    <p><a class="btn btn-main" href="https://mikebellamy.itch.io/detective-ma" target="_blank"
+                            rel="noopener noreferrer">Play it on itch.io</a></p>
+                    <p class="mid small">Windows build on the page. Jam results are not announced yet.</p>
                 </div>
 
-                <div class="grid">
-                    <div>
-                        <h3>Slate/C++ UI framework</h3>
-                        <p>A native Slate/C++ framework that replaces UMG and Blueprint tool UIs ahead of UE6. It
-                            hosts <span class="gold">every shot and set-section import tool</span> for Maya and Blender
-                            publishes.</p>
-                    </div>
-                    <div>
-                        <h3>Shot Container data assets</h3>
-                        <p>A C++ data asset system managing <span class="gold">thousands of shots per show</span>. A
-                            Python bridge caches external repo data in-engine once, so the editor stays responsive.
-                        </p>
-                    </div>
-                    <div>
-                        <h3>FBX imports, 2× faster</h3>
-                        <p>Made large FBX background imports <span class="gold">twice as fast</span>, cutting import
-                            time in half for environment artists.</p>
-                    </div>
-                    <div>
-                        <h3>USD and FBX importers</h3>
-                        <p>Importers and exporters with coordinate-system and matrix conversions between Maya, Nuke,
-                            Gaffer and Unreal, so scene layout survives every hand-off.</p>
-                    </div>
-                    <div>
-                        <h3>Sequencer and Movie Render Queue</h3>
-                        <p>Automated Level Sequence and Movie Render Queue workflows from import to render (C++,
-                            Python, Blueprints), and extended Movie Render Pipeline.</p>
-                    </div>
-                    <div>
-                        <h3>Pipeline and engine builds</h3>
-                        <p>Rez, Batch and PowerShell wrappers, tool distribution, and custom engine source builds with
-                            C++ engine changes for Windows and Linux. Supports up to 10+ artists at a time.</p>
-                    </div>
-                    <div>
-                        <h3>Contact for supervisors</h3>
-                        <p>Primary technical contact for show supervisors. Integrated Perforce and ShotGrid with Unreal
-                            and wrote the tool documentation artists use.</p>
-                    </div>
-                    <div>
-                        <h3>Earlier, as Jr Pipeline TD</h3>
-                        <p>UE tools and plugins in C++, Python and Blueprints: AI-driven traffic for a large city
-                            environment, automatic turntable levels, layout folder setup.</p>
-                    </div>
-                </div>
-                <p class="mid small">Studio tools are under NDA, so there are no screenshots here. I am happy to walk
-                    through the architecture in an interview.</p>
-            </section>
-
-            <!-- 02 CREDITS -->
-            <section class="block" id="credits" aria-labelledby="credits-title">
-                <h2 class="neon neon-pink" id="credits-title">Credits</h2>
-                <p>Role on every title: <strong>Game Engine Pipeline Developer</strong>, Unreal Engine 5.
-                    <a href="https://www.imdb.com/name/nm13754785/" target="_blank" rel="noopener noreferrer">Full list
-                        on IMDb</a>.</p>
-                <div class="tw">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th scope="col">Title</th>
-                                <th scope="col">Release</th>
-                                <th scope="col">Watch</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Unicorn Academy</td>
-                                <td>Seasons 1 and 2 · Netflix</td>
-                                <td><a href="https://www.youtube.com/watch?v=mkEA_y_cQD4" target="_blank"
-                                        rel="noopener noreferrer">Trailer</a></td>
-                            </tr>
-                            <tr>
-                                <td>Barbie and Stacie to the Rescue</td>
-                                <td>Netflix</td>
-                                <td></td>
-                            </tr>
-                            <tr>
-                                <td>Barbie: It Takes Two</td>
-                                <td>Netflix</td>
-                                <td></td>
-                            </tr>
-                            <tr>
-                                <td>Super Kitties</td>
-                                <td>Season 3</td>
-                                <td><a href="https://www.youtube.com/watch?v=wfpB6ba8oA4" target="_blank"
-                                        rel="noopener noreferrer">Trailer</a></td>
-                            </tr>
-                            <tr>
-                                <td>Xbox × Mattel Brick Shop</td>
-                                <td>Launch trailer</td>
-                                <td><a href="https://x.com/XBOX/status/2090121700155244948" target="_blank"
-                                        rel="noopener noreferrer">On X</a></td>
-                            </tr>
-                            <tr>
-                                <td class="mid">Additional projects</td>
-                                <td>Under NDA</td>
-                                <td></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-
-            <!-- 03 DETECTIVE MA -->
-            <section class="block" id="detective-ma" aria-labelledby="dm-title">
-                <div class="headrow">
-                    <div class="sign sign-sm" lang="zh-Hant" aria-hidden="true">馬探長</div>
-                    <div>
-                        <p class="eyebrow">Featured project · Solo entry (as Team GLG) · Epic AI MegaJam · Nov 12 to 15, 2026</p>
-                        <h2 class="neon neon-jade" id="dm-title">Detective Ma</h2>
-                    </div>
-                </div>
-                <p class="lede">A noir first-person detective shooter set in Vancouver, 2133, built in Unreal Engine
-                    5.9.</p>
-                <p class="quote">You play the same minutes twice. The second time you can see.</p>
-                <p><a class="btn btn-main" href="https://mikebellamy.itch.io/detective-ma" target="_blank"
-                        rel="noopener noreferrer">Play it on itch.io</a></p>
-                <p class="mid small">Windows build and trailer on the page. Jam results are not announced yet.</p>
-
-                <div class="shots pair">
-                    <figure class="shot">
-                        <img src="assets/img/detective-ma/neon-street-640.webp"
-                            srcset="assets/img/detective-ma/neon-street-640.webp 640w, assets/img/detective-ma/neon-street-1280.webp 1280w"
-                            sizes="(max-width: 720px) 100vw, 472px" width="640" height="360" loading="lazy"
-                            alt="Chinatown at night in the rain: a grey street where the neon signs show pink, jade and blue.">
-                        <figcaption><span class="tag gold">Martin's RavenView</span>Chinatown. Sponsor neon shows its
-                            colour only through the glasses.</figcaption>
-                    </figure>
-                    <figure class="shot">
+                <!-- TRAILER. Paste the 11-character YouTube video ID into data-youtube-id below.
+                     While it still reads TRAILER_ID_HERE the block shows the poster and a link to itch.io.
+                     With an ID it becomes a click-to-load player (youtube-nocookie.com, nothing loads before the click). -->
+                <figure class="trailer" data-trailer data-youtube-id="TRAILER_ID_HERE"
+                    data-title="Detective Ma trailer">
+                    <div class="trailer-frame">
                         <img src="assets/img/detective-ma/menu-640.webp"
                             srcset="assets/img/detective-ma/menu-640.webp 640w, assets/img/detective-ma/menu-1280.webp 1280w"
-                            sizes="(max-width: 720px) 100vw, 472px" width="640" height="344" loading="lazy"
-                            alt="Detective Ma main menu: the Gastown Steam Clock at night in the rain, in black and white, under a vertical sign in Chinese characters.">
-                        <figcaption><span class="tag">Main menu</span>The Gastown Steam Clock, hero prop of Crime Scene
-                            01.</figcaption>
-                    </figure>
-                </div>
+                            sizes="(max-width: 900px) 100vw, 520px" width="640" height="344" loading="lazy"
+                            alt="Detective Ma title screen: the Gastown Steam Clock at night in the rain, in black and white, under a vertical sign in Chinese characters.">
+                        <a class="trailer-link" href="https://mikebellamy.itch.io/detective-ma" target="_blank"
+                            rel="noopener noreferrer" data-trailer-fallback>
+                            <span class="play" aria-hidden="true"></span>Watch the trailer on itch.io</a>
+                    </div>
+                    <figcaption><span class="tag" data-trailer-tag>Title screen</span>The Gastown Steam Clock, hero prop of
+                        Crime Scene 01.</figcaption>
+                </figure>
+            </div>
 
-                <h3>The loop: every Crime Scene is played twice</h3>
+            <!-- Pillar 1 -->
+            <div class="pillar">
+                <h4>Design pillar 1</h4>
+                <h3>One moment, two points of view</h3>
+                <p>Every Crime Scene is played twice, and the player's own run becomes the evidence the second
+                    character investigates.</p>
                 <div class="flow">
                     <div class="st"><i>01</i><b>Investigate as Ma</b><span>A black-and-white world. Find and inspect
                             evidence.</span></div>
@@ -273,266 +492,399 @@
                     <div class="st"><i>06</i><b>File her report</b><span>The differences are the mystery.</span></div>
                 </div>
 
-                <div class="shots pair">
-                    <figure class="shot">
-                        <img src="assets/img/detective-ma/ma-640.webp"
-                            srcset="assets/img/detective-ma/ma-640.webp 640w, assets/img/detective-ma/ma-1280.webp 1280w"
-                            sizes="(max-width: 720px) 100vw, 472px" width="640" height="360" loading="lazy"
-                            alt="Detective Henry Ma at the Steam Clock, badge on his chest, aiming his revolver.">
-                        <figcaption><span class="tag">Run 1 · Ma's Account</span>Detective Henry Ma, old school, sees
-                            only black and white.</figcaption>
-                    </figure>
-                    <figure class="shot">
-                        <img src="assets/img/detective-ma/jane-640.webp"
-                            srcset="assets/img/detective-ma/jane-640.webp 640w, assets/img/detective-ma/jane-1280.webp 1280w"
-                            sizes="(max-width: 720px) 100vw, 472px" width="640" height="360" loading="lazy"
-                            alt="Rookie Jane Martin wearing her RavenView visor, aiming her stun gun, with the victim's body behind her.">
-                        <figcaption><span class="tag gold">Run 2 · Martin's RavenView</span>Rookie Jane Martin sees what
-                            he walks past.</figcaption>
-                    </figure>
-                </div>
-
-                <h3>Three design pillars</h3>
-                <div class="grid">
-                    <div>
-                        <h4>Pillar 1</h4>
-                        <p><strong>One moment, two points of view.</strong> Every level is played twice, and the
-                            player's own run becomes the evidence the second character investigates.</p>
-                    </div>
-                    <div>
-                        <h4>Pillar 2</h4>
-                        <p><strong>Colour is the language of truth.</strong> RavenView shows traces of what really
-                            happened as colour in a grey world.</p>
-                    </div>
-                    <div>
-                        <h4>Pillar 3</h4>
-                        <p><strong>Satisfying puzzles, shown and not told.</strong> Deduction boards built around a
-                            "eureka" moment, with hints that come from the scene.</p>
-                    </div>
-                </div>
-
-                <h3>The colour language</h3>
-                <div class="shots three">
-                    <figure class="shot">
-                        <img src="assets/img/detective-ma/ev-cs01-ma-640.webp" width="640" height="342" loading="lazy"
-                            alt="The victim's ID card in the inspect view with a gold ring marking the clue.">
-                        <figcaption><span class="tag gold">Gold</span>Usable clues that feed the deduction board.
-                        </figcaption>
-                    </figure>
-                    <figure class="shot">
-                        <img src="assets/img/detective-ma/ev-cs01-martin-640.webp" width="640" height="360"
-                            loading="lazy"
-                            alt="Through RavenView: red footprints and blood on wet grey cobblestones leading away from the body.">
-                        <figcaption><span class="tag red">Red</span>Blood, guilt, and anything tied to the victim.
-                        </figcaption>
-                    </figure>
-                    <figure class="shot">
-                        <img src="assets/img/detective-ma/ev-cs02-martin-640.webp" width="640" height="360"
-                            loading="lazy"
-                            alt="A dark brewery lab seen from the yard, with a violet silhouette trail where Ma just walked.">
-                        <figcaption><span class="tag violet">Violet</span>Ma's trail: where he just walked.
-                        </figcaption>
-                    </figure>
-                </div>
-
-                <dl class="facts">
-                    <div>
-                        <dt>Scope</dt>
-                        <dd>3 Crime Scenes, 3 firefight transits, a boss and a branching finale</dd>
-                    </div>
-                    <div>
-                        <dt>Endings</dt>
-                        <dd>Three: bitter, bad and true, decided by the evidence you file</dd>
-                    </div>
-                    <div>
-                        <dt>Setting</dt>
-                        <dd>Real Vancouver street layouts: Gastown, Burrard Bridge, Chinatown, BC Place</dd>
-                    </div>
-                    <div>
-                        <dt>Play</dt>
-                        <dd>Fully voiced. Keyboard and mouse, or gamepad</dd>
-                    </div>
-                </dl>
-
-                <div class="callout">
-                    <h3>How it was made: I directed, AI agents built</h3>
-                    <p><strong>Solo project: game design, narrative, technical architecture and direction. C++
-                            implemented with Claude Code agents under my direction; editor work via Unreal MCP.</strong>
-                    </p>
-                    <p>I did not hand-write this codebase. My job was the design, the architecture, the rules the
-                        agents worked under, and every playtest and call.</p>
-                    <ul>
-                        <li><b>C++ first, thin Blueprints.</b> Mechanics live in C++ and expose tuning properties on
-                            Blueprint subclasses.</li>
-                        <li><b>Scripts as the source of truth.</b> Levels, data assets, materials and imports come from
-                            about 160 idempotent Python scripts, so several agents can touch one level in a night.</li>
-                        <li><b>Written conventions.</b> Every mechanic gets a design-document section, a player
-                            tutorial and debug commands before code changes.</li>
-                        <li><b>A playtest and review loop.</b> I played a packaged build, my notes became task lanes,
-                            and the build came back. It ran five times in the jam.</li>
-                        <li><b>Tests as the gate.</b> More than 300 automation tests, plus smoke runs that load each
-                            level before packaging.</li>
-                    </ul>
-                    <p class="mid small">Also in the build: voices by friends and me, concept art from Gemini, most
-                        cast and evidence models from Meshy.io, animation from Mixamo, music and effects from
-                        WeLoveIndies.</p>
-                </div>
-            </section>
-
-            <!-- 04 SKETCH TO MESH -->
-            <section class="block" id="sketch-to-mesh" aria-labelledby="s2m-title">
-                <p class="eyebrow">Tool · Blender 5.2 add-on · v0.4.0 · Python</p>
-                <h2 class="neon neon-violet" id="s2m-title">Sketch to Mesh</h2>
-                <p class="lede">A Blender add-on that turns a sketch into an Unreal-ready asset. Built for Detective
-                    Ma.</p>
-
-                <div class="chain" aria-label="Pipeline stages">
-                    <span class="cs">Sketch</span><span>Analysis and brief</span><span>Art-direction
-                        Q&amp;A</span><span>Mesh</span><span>LODs + UCX collision</span><span class="car">Optional
-                        rig</span><span>FBX export</span><span class="cs">Headless Unreal import</span>
-                </div>
-
-                <div class="shots pair">
-                    <figure class="shot">
-                        <img class="paper" src="assets/img/sketch-to-mesh/lab-serverrack-640.webp"
-                            srcset="assets/img/sketch-to-mesh/lab-serverrack-640.webp 640w, assets/img/sketch-to-mesh/lab-serverrack-1200.webp 1200w"
-                            sizes="(max-width: 720px) 100vw, 472px" width="640" height="405" loading="lazy"
-                            alt="Dimensioned sketch sheet for a server rack prop: front and side line drawings with sizes in centimetres and notes for the modeller.">
-                        <figcaption><span class="tag">Input</span>A dimensioned sketch sheet from the Detective Ma pack
-                            (server rack).</figcaption>
-                    </figure>
-                    <figure class="shot">
-                        <img src="assets/img/detective-ma/steamclock-640.webp"
-                            srcset="assets/img/detective-ma/steamclock-640.webp 640w, assets/img/detective-ma/steamclock-1280.webp 1280w"
-                            sizes="(max-width: 720px) 100vw, 472px" width="640" height="360" loading="lazy"
-                            alt="The Gastown Steam Clock model standing in a rainy black-and-white street inside Detective Ma.">
-                        <figcaption><span class="tag gold">Output, in engine</span>The Steam Clock, one of fourteen
-                            assets the pipeline built for the game. A different asset from the sheet on the left.
-                        </figcaption>
-                    </figure>
-                </div>
-
-                <ul class="cols">
-                    <li><b>UE-ready meshes.</b> LODs and UCX collision are generated with the mesh.</li>
-                    <li><b>Optional rigging.</b> A Rigify rig and a UE skeleton when the asset needs to move.</li>
-                    <li><b>Versioned iterations.</b> Every pass is kept, so a review can roll back.</li>
-                    <li><b>Straight into the engine.</b> FBX export, then a headless Unreal import.</li>
-                    <li><b>An agent pipeline.</b> Orchestrates Claude Code agents: sketch analyst, art-direction
-                        Q&amp;A and asset modeller.</li>
-                    <li><b>A licensing call.</b> I evaluated local models (Qwen2.5-VL, TripoSR, Hunyuan3D) and dropped
-                        them, partly over licence terms.</li>
-                </ul>
-            </section>
-
-            <!-- 05 EARLIER PROJECTS -->
-            <section class="block" id="earlier" aria-labelledby="earlier-title">
-                <h2 class="neon neon-white" id="earlier-title">Earlier projects</h2>
-                <div class="grid grid-wide">
-                    <article>
-                        <h4>Vancouver Film School · Team of 9 · Unreal Engine</h4>
-                        <h3>Unworthy Roses</h3>
-                        <p>Online co-op action game. Programmer and project manager, leading a team of nine. I built
-                            the C++ interaction interface that level designers used from Blueprints, EQS-gated combat
-                            doors, the co-op puzzles and all the UI.</p>
-                        <div class="screen">
-                            <video controls muted playsinline preload="none"
-                                poster="assets/video/UnworthyRoses/UW_Trailer.jpg" aria-label="Unworthy Roses trailer">
-                                <source src="assets/video/UnworthyRoses/UW_Trailer.mp4" type="video/mp4">
-                            </video>
+                <!-- Interactive: the same three Crime Scenes as each character sees them. Without JS both runs show. -->
+                <div class="board" id="detective-ma-runs" data-two-runs>
+                    <div class="board-bar">
+                        <span class="board-title">Three Crime Scenes, two runs</span>
+                        <div class="seg" role="group" aria-label="Choose whose run to look at" data-seg hidden>
+                            <button type="button" data-run="ma" aria-pressed="true"><span class="seg-n">Run 1</span>
+                                Ma's Account</button>
+                            <button type="button" data-run="martin" aria-pressed="false"><span class="seg-n">Run
+                                    2</span> Martin's RavenView</button>
                         </div>
-                        <p class="links">
-                            <a href="https://vfs-gdpg.itch.io/unworthy-roses" target="_blank"
-                                rel="noopener noreferrer">Play it on itch.io</a>
-                            <span class="mid">Clips:</span>
-                            <a href="assets/video/UnworthyRoses/InteractionInterface.mp4">interaction interface</a>
-                            <a href="assets/video/UnworthyRoses/UW_Puzzles.mp4">co-op puzzles</a>
-                            <a href="assets/video/UnworthyRoses/UW_Gauges.mp4">HUD</a>
-                            <a href="assets/video/UnworthyRoses/UW_Menus.mp4">menus</a>
-                        </p>
-                    </article>
-                    <article>
-                        <h4>Global Game Jam · Team of 7 · About 60 hours</h4>
-                        <h3>A Game of Dragon</h3>
-                        <p>Casual third-person adventure about a baby dragon. I built the day/night cycle and weather
-                            system, driven by the clock on the player's PC, which changes both gameplay and mood.</p>
-                        <div class="screen">
-                            <video controls muted playsinline loop preload="none"
-                                poster="assets/video/AGOD/DayNight.jpg"
-                                aria-label="A Game of Dragon day and night cycle clip">
-                                <source src="assets/video/AGOD/DayNight.mp4" type="video/mp4">
-                            </video>
-                        </div>
-                        <p class="links">
-                            <a href="https://leviackerman.itch.io/a-game-of-dragon" target="_blank"
-                                rel="noopener noreferrer">Play it on itch.io</a>
-                        </p>
-                    </article>
+                    </div>
+                    <div class="runs">
+                        <section class="run run-ma is-active" data-run-panel="ma" aria-label="Run 1: Ma's Account">
+                            <div class="who">
+                                <img src="assets/img/detective-ma/ma-face-192.webp" width="192" height="192"
+                                    loading="lazy" alt="Detective Henry Ma">
+                                <p><span class="tag">Run 1 · Ma's Account</span>Detective Henry Ma, old school, sees
+                                    only black and white. He lifts evidence into an inspect view to find the detail
+                                    that matters.</p>
+                            </div>
+                            <div class="tiles">
+                                <figure class="shot">
+                                    <img src="assets/img/detective-ma/ev-cs01-ma-640.webp"
+                                        srcset="assets/img/detective-ma/ev-cs01-ma-640.webp 640w, assets/img/detective-ma/ev-cs01-ma-1280.webp 1280w"
+                                        sizes="(max-width: 720px) 100vw, 360px" width="640" height="360"
+                                        loading="lazy"
+                                        alt="The victim's ID card in the inspect view, with a gold ring marking the clue.">
+                                    <figcaption><span class="tag">CS01 · Gastown</span>The victim's ID card in the
+                                        inspect view. Ma turns it over and does not read the number.</figcaption>
+                                </figure>
+                                <figure class="shot">
+                                    <img src="assets/img/detective-ma/ev-cs02-ma-640.webp"
+                                        srcset="assets/img/detective-ma/ev-cs02-ma-640.webp 640w, assets/img/detective-ma/ev-cs02-ma-1280.webp 1280w"
+                                        sizes="(max-width: 720px) 100vw, 360px" width="640" height="360"
+                                        loading="lazy"
+                                        alt="An open journal in the inspect view, with a gold ring marking the clue.">
+                                    <figcaption><span class="tag">CS02 · Brewery lab</span>The victim's journal. Its
+                                        text is scrubbed until RavenView restores it.</figcaption>
+                                </figure>
+                                <figure class="shot">
+                                    <img src="assets/img/detective-ma/ev-cs03-ma-640.webp"
+                                        srcset="assets/img/detective-ma/ev-cs03-ma-640.webp 640w, assets/img/detective-ma/ev-cs03-ma-1280.webp 1280w"
+                                        sizes="(max-width: 720px) 100vw, 360px" width="640" height="360"
+                                        loading="lazy"
+                                        alt="A framed photo in the inspect view, with a gold ring marking the clue.">
+                                    <figcaption><span class="tag">CS03 · Ma's apartment</span>A framed photo of two
+                                        friends.</figcaption>
+                                </figure>
+                            </div>
+                        </section>
+                        <section class="run run-martin" data-run-panel="martin"
+                            aria-label="Run 2: Martin's RavenView">
+                            <div class="who">
+                                <img src="assets/img/detective-ma/jane-face-192.webp" width="192" height="192"
+                                    loading="lazy" alt="Rookie Jane Martin wearing her RavenView visor">
+                                <p><span class="tag gold">Run 2 · Martin's RavenView</span>Rookie Jane Martin lives
+                                    the same minutes at Ma's shoulder. Her glasses show what he walks past.</p>
+                            </div>
+                            <div class="tiles">
+                                <figure class="shot">
+                                    <img src="assets/img/detective-ma/ev-cs01-martin-640.webp"
+                                        srcset="assets/img/detective-ma/ev-cs01-martin-640.webp 640w, assets/img/detective-ma/ev-cs01-martin-1280.webp 1280w"
+                                        sizes="(max-width: 720px) 100vw, 360px" width="640" height="360"
+                                        loading="lazy"
+                                        alt="Through RavenView: red footprints and blood on wet grey cobblestones leading away from the body.">
+                                    <figcaption><span class="tag red">CS01 · Gastown</span>Footprints from before the
+                                        police arrived, in red, leading away from the body.</figcaption>
+                                </figure>
+                                <figure class="shot">
+                                    <img src="assets/img/detective-ma/ev-cs02-martin-640.webp"
+                                        srcset="assets/img/detective-ma/ev-cs02-martin-640.webp 640w, assets/img/detective-ma/ev-cs02-martin-1280.webp 1280w"
+                                        sizes="(max-width: 720px) 100vw, 360px" width="640" height="360"
+                                        loading="lazy"
+                                        alt="A dark brewery lab seen from the yard, with a violet silhouette trail where Ma just walked.">
+                                    <figcaption><span class="tag violet">CS02 · Brewery lab</span>The lab from the
+                                        yard. Ma's violet wake shows where he just walked.</figcaption>
+                                </figure>
+                                <figure class="shot">
+                                    <img src="assets/img/detective-ma/ev-cs03-martin-640.webp"
+                                        srcset="assets/img/detective-ma/ev-cs03-martin-640.webp 640w, assets/img/detective-ma/ev-cs03-martin-1280.webp 1280w"
+                                        sizes="(max-width: 720px) 100vw, 360px" width="640" height="360"
+                                        loading="lazy"
+                                        alt="A trench coat on a hook against grey brick. Through RavenView the coat is in colour, with red on it.">
+                                    <figcaption><span class="tag red">CS03 · Ma's apartment</span>Ma's coat on its
+                                        hook. Through the glasses it has colour, and red.</figcaption>
+                                </figure>
+                            </div>
+                        </section>
+                    </div>
                 </div>
-            </section>
+            </div>
 
-            <!-- 06 SKILLS AND EDUCATION -->
-            <section class="block" id="skills" aria-labelledby="skills-title">
-                <h2 class="neon neon-gold" id="skills-title">Skills and education</h2>
-                <dl class="facts facts-wide">
+            <!-- Pillar 2 -->
+            <div class="pillar">
+                <h4>Design pillar 2</h4>
+                <h3>Colour is the language of truth</h3>
+                <div class="rv-grid">
+                    <!-- Interactive: drag the divider. --pos is the divider position; it works as a static split without JS. -->
+                    <figure class="rv" data-compare style="--pos: 50%">
+                        <div class="rv-stage">
+                            <img class="rv-colour" src="assets/img/detective-ma/neon-street-640.webp"
+                                srcset="assets/img/detective-ma/neon-street-640.webp 640w, assets/img/detective-ma/neon-street-1280.webp 1280w"
+                                sizes="(max-width: 900px) 100vw, 700px" width="640" height="360" loading="lazy"
+                                alt="Chinatown at night in the rain: a grey street where the neon signs show pink, jade and blue.">
+                            <img class="rv-grey" src="assets/img/detective-ma/neon-street-640.webp"
+                                srcset="assets/img/detective-ma/neon-street-640.webp 640w, assets/img/detective-ma/neon-street-1280.webp 1280w"
+                                sizes="(max-width: 900px) 100vw, 700px" width="640" height="360" loading="lazy" alt=""
+                                aria-hidden="true">
+                            <span class="rv-tag rv-l" aria-hidden="true">Ma's Account</span>
+                            <span class="rv-tag rv-r" aria-hidden="true">Martin's RavenView</span>
+                            <input class="rv-range" type="range" min="0" max="100" step="1" value="50"
+                                aria-label="Divider between Ma's black-and-white view (left) and Martin's RavenView colour (right)"
+                                hidden>
+                            <span class="rv-handle" aria-hidden="true"><i></i></span>
+                        </div>
+                        <figcaption><span class="tag gold">Chinatown · drag the divider</span>Right of the line is the
+                            in-game capture through RavenView: sponsor neon shows its colour only through the glasses.
+                            Left of it, this page removes the colour again, which is what the game's post-process does
+                            for Ma.</figcaption>
+                    </figure>
                     <div>
-                        <dt>Languages</dt>
-                        <dd>C++17, Python, C#</dd>
+                        <p>RavenView shows traces of what really happened as colour in a grey world. Evidence
+                            follows a colour code:</p>
+                        <dl class="legend">
+                            <div>
+                                <dt><i style="--c: var(--gold)"></i>Gold</dt>
+                                <dd>Usable clues that feed the deduction board.</dd>
+                            </div>
+                            <div>
+                                <dt><i style="--c: var(--red)"></i>Red</dt>
+                                <dd>Blood, guilt, and anything tied to the victim.</dd>
+                            </div>
+                            <div>
+                                <dt><i style="--c: var(--violet)"></i>Violet</dt>
+                                <dd>Ma's trail: where he just walked.</dd>
+                            </div>
+                        </dl>
+                        <p class="mid small">The glasses run on a limited meter, so the player has to choose when to
+                            look.</p>
                     </div>
-                    <div>
-                        <dt>Unreal Engine 5</dt>
-                        <dd>Slate, UMG, editor modules, Movie Render Queue and Pipeline, Sequencer, Automation System,
-                            source builds</dd>
-                    </div>
-                    <div>
-                        <dt>Pipeline</dt>
-                        <dd>USD, FBX, Gaffer, Rez, Perforce, Git, Windows, Linux</dd>
-                    </div>
-                    <div>
-                        <dt>DCCs</dt>
-                        <dd>Maya, Blender, Substance Painter, Nuke</dd>
-                    </div>
-                    <div>
-                        <dt>AI-assisted development</dt>
-                        <dd>Claude Code, Unreal MCP</dd>
-                    </div>
-                    <div>
-                        <dt>Spoken</dt>
-                        <dd>English (IELTS 8.5), Spanish (native)</dd>
-                    </div>
-                </dl>
-                <h3>Education</h3>
+                </div>
+            </div>
+
+            <!-- Pillar 3 -->
+            <div class="pillar">
+                <h4>Design pillar 3</h4>
+                <h3>Satisfying puzzles, shown and not told</h3>
+                <p>Deduction boards built around a "eureka" moment, with hints that come from the scene.</p>
+            </div>
+
+            <dl class="facts">
+                <div>
+                    <dt>Scope</dt>
+                    <dd>3 Crime Scenes, 3 firefight transits, a boss and a branching finale</dd>
+                </div>
+                <div>
+                    <dt>Endings</dt>
+                    <dd>Three: bitter, bad and true, decided by the evidence you file</dd>
+                </div>
+                <div>
+                    <dt>Setting</dt>
+                    <dd>Real Vancouver street layouts: Gastown, Burrard Bridge, Chinatown, BC Place</dd>
+                </div>
+                <div>
+                    <dt>Play</dt>
+                    <dd>Fully voiced. Keyboard and mouse, or gamepad</dd>
+                </div>
+            </dl>
+
+            <div class="callout" id="detective-ma-made">
+                <h3>How it was made: I directed, AI agents built</h3>
+                <p><strong>Solo project: game design, narrative, technical architecture and direction. C++
+                        implemented with Claude Code agents under my direction; editor work via Unreal MCP.</strong>
+                </p>
+                <p>I did not hand-write this codebase. My job was the design, the architecture, the rules the
+                    agents worked under, and every playtest and call.</p>
                 <ul>
-                    <li><b>Game Design Diploma (Honours)</b>, Vancouver Film School, 2020</li>
-                    <li><b>Post-Degree, Graphics Simulation (Honours)</b>, Universidad Panamericana, 2019</li>
-                    <li><b>B.S. Digital Animation Engineering</b>, Universidad Panamericana, 2018</li>
+                    <li><b>C++ first, thin Blueprints.</b> Mechanics live in C++ and expose tuning properties on
+                        Blueprint subclasses.</li>
+                    <li><b>Scripts as the source of truth.</b> Levels, data assets, materials and imports come from
+                        about 160 idempotent Python scripts, so several agents can touch one level in a night.</li>
+                    <li><b>Written conventions.</b> Every mechanic gets a design-document section, a player
+                        tutorial and debug commands before code changes.</li>
+                    <li><b>A playtest and review loop.</b> I played a packaged build, my notes became task lanes,
+                        and the build came back. It ran five times in the jam.</li>
+                    <li><b>Tests as the gate.</b> More than 300 automation tests, plus smoke runs that load each
+                        level before packaging.</li>
                 </ul>
-            </section>
+                <p class="mid small">Also in the build: voices by friends and me, concept art from Gemini, most
+                    cast and evidence models from Meshy.io, animation from Mixamo, music and effects from
+                    WeLoveIndies.</p>
+            </div>
+        </section>
 
-            <!-- 07 CONTACT -->
-            <section class="block" id="contact" aria-labelledby="contact-title">
-                <h2 class="neon neon-pink" id="contact-title">Contact</h2>
-                <p class="lede">The fastest way to reach me is email. My resume was updated in December 2026.</p>
-                <ul class="actions" aria-label="Contact links">
-                    <li><a class="btn btn-main" href="docs/MiguelVillasisResume.pdf" target="_blank"
-                            rel="noopener">Resume (PDF)</a></li>
-                    <li><a class="btn" href="mailto:miguelvillasism@gmail.com">miguelvillasism@gmail.com</a></li>
-                    <li><a class="btn" href="https://www.linkedin.com/in/miguel-villasismiranda/" target="_blank"
-                            rel="noopener noreferrer">LinkedIn</a></li>
-                    <li><a class="btn" href="https://www.imdb.com/name/nm13754785/" target="_blank"
-                            rel="noopener noreferrer">IMDb</a></li>
-                    <li><a class="btn" href="https://github.com/MikeVillasis" target="_blank"
-                            rel="noopener noreferrer">GitHub</a></li>
-                </ul>
-            </section>
-        </main>
+        <!-- 04 SKETCH TO MESH -->
+        <section class="block" id="sketch-to-mesh" aria-labelledby="s2m-title">
+            <p class="eyebrow">Tool · Blender 5.2 add-on · v0.4.0 · Python</p>
+            <h2 class="neon neon-violet" id="s2m-title">Sketch to Mesh</h2>
+            <p class="lede">A Blender add-on that turns a sketch into an Unreal-ready asset. Built for Detective
+                Ma.</p>
 
-        <footer>
-            <p>Miguel Villasis Miranda · Vancouver, BC · Updated December 2026</p>
-            <p>Detective Ma screenshots are from my own game. Its street layouts use map data © OpenStreetMap
-                contributors. Typefaces: Barlow Condensed, Inter, IBM Plex Mono and Noto Sans TC (SIL Open Font
-                License).</p>
-        </footer>
-    </div>
+            <!-- Interactive: the eight stages in order. Every stage is readable as-is; JS adds the walk-through. -->
+            <div class="s2m" data-stepper>
+                <div class="s2m-bar">
+                    <span class="s2m-title">Eight stages, sketch to engine</span>
+                    <label class="s2m-opt" data-s2m-opt hidden><input type="checkbox" data-rig><span
+                            class="s2m-box" aria-hidden="true"></span>Asset needs to move (adds the rig
+                        stage)</label>
+                    <button class="s2m-play" type="button" data-play hidden><span class="play-tri"
+                            aria-hidden="true"></span><span data-play-label>Walk through the stages</span></button>
+                </div>
+                <ol class="stages">
+                    <li class="stage ends"><i>01</i><b>Sketch</b><span>A dimensioned sketch sheet goes in.</span>
+                    </li>
+                    <li class="stage"><i>02</i><b>Analysis and brief</b><span>The sketch-analyst agent turns the sheet into a
+                            brief.</span></li>
+                    <li class="stage"><i>03</i><b>Art-direction Q&amp;A</b><span>A question-and-answer pass on art
+                            direction, by its own agent.</span></li>
+                    <li class="stage"><i>04</i><b>Mesh</b><span>The asset-modeller agent builds it in
+                            Blender.</span></li>
+                    <li class="stage"><i>05</i><b>LODs + UCX collision</b><span>Generated with the mesh.</span></li>
+                    <li class="stage opt" data-optional><i>06</i><b>Optional rig</b><span>A Rigify rig and a UE
+                            skeleton, when the asset needs to move.</span><em class="skip-note" hidden>Skipped for
+                            static props</em></li>
+                    <li class="stage"><i>07</i><b>FBX export</b><span>Every pass is versioned, so a review can roll
+                            back.</span></li>
+                    <li class="stage ends"><i>08</i><b>Headless Unreal import</b><span>Lands in the engine without
+                            opening the editor.</span></li>
+                </ol>
+                <p class="s2m-log" data-log aria-live="polite" hidden></p>
+            </div>
+
+            <div class="shots pair">
+                <figure class="shot">
+                    <img class="paper" src="assets/img/sketch-to-mesh/lab-serverrack-640.webp"
+                        srcset="assets/img/sketch-to-mesh/lab-serverrack-640.webp 640w, assets/img/sketch-to-mesh/lab-serverrack-1200.webp 1200w"
+                        sizes="(max-width: 720px) 100vw, 560px" width="640" height="405" loading="lazy"
+                        alt="Dimensioned sketch sheet for a server rack prop: front and side line drawings with sizes in centimetres and notes for the modeller.">
+                    <figcaption><span class="tag">Stage 01 · Input</span>A dimensioned sketch sheet from the
+                        Detective Ma pack (server rack).</figcaption>
+                </figure>
+                <figure class="shot">
+                    <img src="assets/img/detective-ma/steamclock-640.webp"
+                        srcset="assets/img/detective-ma/steamclock-640.webp 640w, assets/img/detective-ma/steamclock-1280.webp 1280w"
+                        sizes="(max-width: 720px) 100vw, 560px" width="640" height="360" loading="lazy"
+                        alt="The Gastown Steam Clock model standing in a rainy black-and-white street inside Detective Ma.">
+                    <figcaption><span class="tag gold">Stage 08 · Output, in engine</span>The Steam Clock, one of
+                        fourteen assets the pipeline built for the game. A different asset from the sheet on the
+                        left.</figcaption>
+                </figure>
+            </div>
+
+            <div class="grid">
+                <div>
+                    <h4>Output</h4>
+                    <p><strong>UE-ready meshes.</strong> LODs and UCX collision are generated with the mesh, with
+                        an optional Rigify rig and UE skeleton. Every pass is versioned, so a review can roll
+                        back.</p>
+                </div>
+                <div>
+                    <h4>How it works</h4>
+                    <p><strong>An agent pipeline.</strong> The add-on orchestrates Claude Code agents: a sketch
+                        analyst, an art-direction Q&amp;A and an asset modeller.</p>
+                </div>
+                <div>
+                    <h4>Judgement</h4>
+                    <p><strong>A licensing call.</strong> I evaluated local models (Qwen2.5-VL, TripoSR,
+                        Hunyuan3D) and dropped them, partly over licence terms.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05 EARLIER PROJECTS -->
+        <section class="block" id="earlier" aria-labelledby="earlier-title">
+            <h2 class="neon neon-white" id="earlier-title">Earlier projects</h2>
+            <div class="grid grid-wide">
+                <article>
+                    <h4>Vancouver Film School · Team of 9 · Unreal Engine</h4>
+                    <h3>Unworthy Roses</h3>
+                    <p>Online co-op action game. Programmer and project manager, leading a team of nine. I built
+                        the C++ interaction interface that level designers used from Blueprints, EQS-gated combat
+                        doors, the co-op puzzles and all the UI.</p>
+                    <div class="screen">
+                        <video controls muted playsinline preload="none"
+                            poster="assets/video/UnworthyRoses/UW_Trailer.jpg" aria-label="Unworthy Roses trailer">
+                            <source src="assets/video/UnworthyRoses/UW_Trailer.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <p class="links">
+                        <a href="https://vfs-gdpg.itch.io/unworthy-roses" target="_blank"
+                            rel="noopener noreferrer">Play it on itch.io</a>
+                        <span class="mid">Clips:</span>
+                        <a href="assets/video/UnworthyRoses/InteractionInterface.mp4">interaction interface</a>
+                        <a href="assets/video/UnworthyRoses/UW_Puzzles.mp4">co-op puzzles</a>
+                        <a href="assets/video/UnworthyRoses/UW_Gauges.mp4">HUD</a>
+                        <a href="assets/video/UnworthyRoses/UW_Menus.mp4">menus</a>
+                    </p>
+                </article>
+                <article>
+                    <h4>Global Game Jam · Team of 7 · About 60 hours</h4>
+                    <h3>A Game of Dragon</h3>
+                    <p>Casual third-person adventure about a baby dragon. I built the day/night cycle and weather
+                        system, driven by the clock on the player's PC, which changes both gameplay and mood.</p>
+                    <div class="screen">
+                        <video controls muted playsinline loop preload="none" poster="assets/video/AGOD/DayNight.jpg"
+                            aria-label="A Game of Dragon day and night cycle clip">
+                            <source src="assets/video/AGOD/DayNight.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <p class="links">
+                        <a href="https://leviackerman.itch.io/a-game-of-dragon" target="_blank"
+                            rel="noopener noreferrer">Play it on itch.io</a>
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- 06 SKILLS AND EDUCATION -->
+        <section class="block" id="skills" aria-labelledby="skills-title">
+            <h2 class="neon neon-gold" id="skills-title">Skills and education</h2>
+            <dl class="facts facts-wide">
+                <div>
+                    <dt>Languages</dt>
+                    <dd>C++17, Python, C#</dd>
+                </div>
+                <div>
+                    <dt>Unreal Engine 5</dt>
+                    <dd>Slate, UMG, editor modules, Movie Render Queue and Pipeline, Sequencer, Automation System,
+                        source builds</dd>
+                </div>
+                <div>
+                    <dt>Pipeline</dt>
+                    <dd>USD, FBX, Gaffer, Rez, Perforce, Git, Windows, Linux</dd>
+                </div>
+                <div>
+                    <dt>DCCs</dt>
+                    <dd>Maya, Blender, Substance Painter, Nuke</dd>
+                </div>
+                <div>
+                    <dt>AI-assisted development</dt>
+                    <dd>Claude Code, Unreal MCP</dd>
+                </div>
+                <div>
+                    <dt>Spoken</dt>
+                    <dd>English (IELTS 8.5), Spanish (native)</dd>
+                </div>
+            </dl>
+            <h3>Education</h3>
+            <ul>
+                <li><b>Game Design Diploma (Honours)</b>, Vancouver Film School, 2020</li>
+                <li><b>Post-Degree, Graphics Simulation (Honours)</b>, Universidad Panamericana, 2019</li>
+                <li><b>B.S. Digital Animation Engineering</b>, Universidad Panamericana, 2018</li>
+            </ul>
+        </section>
+
+        <!-- 07 CONTACT -->
+        <section class="block" id="contact" aria-labelledby="contact-title">
+            <h2 class="neon neon-pink" id="contact-title">Contact</h2>
+            <p class="lede">The fastest way to reach me is email. My resume was updated in December 2026.</p>
+            <ul class="actions" aria-label="Contact links">
+                <li><a class="btn btn-main" href="docs/MiguelVillasisResume.pdf" target="_blank"
+                        rel="noopener">Resume (PDF)</a></li>
+                <li><a class="btn" href="mailto:miguelvillasism@gmail.com">miguelvillasism@gmail.com</a></li>
+                <li><a class="btn" href="https://www.linkedin.com/in/miguel-villasismiranda/" target="_blank"
+                        rel="noopener noreferrer">LinkedIn</a></li>
+                <li><a class="btn" href="https://www.imdb.com/name/nm13754785/" target="_blank"
+                        rel="noopener noreferrer">IMDb</a></li>
+                <li><a class="btn" href="https://github.com/MikeVillasis" target="_blank"
+                        rel="noopener noreferrer">GitHub</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="wrap">
+        <p>Miguel Villasis Miranda · Vancouver, BC · Updated December 2026</p>
+        <p>Detective Ma screenshots are from my own game. Its street layouts use map data © OpenStreetMap
+            contributors. Typefaces: Barlow Condensed, Inter, IBM Plex Mono and Noto Sans TC (SIL Open Font
+            License).</p>
+        <p>This page is static HTML, CSS and a little vanilla JavaScript: no framework, no build step, no
+            trackers. <span class="js-only">Press <kbd>/</kbd> to jump to any section.</span></p>
+    </footer>
+
+    <!-- Jump palette (opens with "/" or Ctrl+K, or the "Jump to" button). Filled in by js/palette.js. -->
+    <dialog class="palette" id="palette" aria-label="Jump to a section or action">
+        <div class="pal-in">
+            <input type="text" role="combobox" aria-expanded="true" aria-controls="pal-list"
+                aria-autocomplete="list" aria-label="Jump to a section or action"
+                placeholder="Jump to a section or action" autocomplete="off" spellcheck="false">
+            <ul id="pal-list" role="listbox" aria-label="Results"></ul>
+            <p class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd>
+                    open</span><span><kbd>Esc</kbd> close</span></p>
+        </div>
+    </dialog>
 </body>
 
 </html>
