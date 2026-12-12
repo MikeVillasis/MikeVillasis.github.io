@@ -20,10 +20,10 @@ export function initTrailer() {
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'trailer-link';
-        button.innerHTML = '<span class="play" aria-hidden="true"></span><span>Play the trailer</span>';
+        button.innerHTML = '<span class="play" aria-hidden="true"></span><span>Play the gameplay video</span>';
         button.setAttribute('aria-label', `Play: ${title} (loads a YouTube player)`);
         fallback.replaceWith(button);
-        if (tag) tag.firstChild.nodeValue = 'Trailer';   // keeps the hidden colon after the label
+        if (tag) tag.firstChild.nodeValue = 'Gameplay';   // keeps the hidden colon after the label
 
         button.addEventListener('click', () => {
             const player = document.createElement('iframe');

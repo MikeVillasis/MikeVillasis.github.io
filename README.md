@@ -43,18 +43,12 @@ docs/resume/     resume source (HTML)
 tools/           build-resume.js
 ```
 
-## Set the Detective Ma trailer
+## Detective Ma gameplay video
 
-The trailer block is a click-to-load YouTube embed. It needs the video ID, in one place:
-
-1. Open the trailer on YouTube and copy the 11-character ID from its address:
-   `https://www.youtube.com/watch?v=`**`XXXXXXXXXXX`** (or `https://youtu.be/`**`XXXXXXXXXXX`**).
-2. In `index.html`, find `data-youtube-id="TRAILER_ID_HERE"` (on `<figure class="trailer">`
-   in the Detective Ma section) and replace `TRAILER_ID_HERE` with the ID.
-
-That is all. While the placeholder is there, the block shows the title-screen poster and a
-"Watch the trailer on itch.io" link. With an ID it shows a play button; nothing is loaded
-from YouTube until the visitor presses it, and the player comes from `youtube-nocookie.com`.
+The video block is a click-to-load YouTube embed, set by `data-youtube-id` on
+`<figure class="trailer">` in the Detective Ma section of `index.html` (currently `Jbf0vIx_qrs`).
+Nothing loads from YouTube until the visitor presses play, and the player comes from
+`youtube-nocookie.com`. Without JavaScript the block links to the video on YouTube.
 
 ## Edit the pipeline graph
 
