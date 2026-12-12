@@ -1,11 +1,8 @@
-// Entry point. Each module owns one part of the store.
-
-import { initShelf } from './shelf.js';
-import { initTracks } from './tracks.js';
-import { initReels } from './reel.js';
+// Entry point. Everything here is enhancement: the page reads fine with JS off.
+import { initGame } from './game.js';
+import { initBoard } from './board.js';
 import { initMedia } from './media.js';
 
-initShelf();
-initTracks();
-initReels();
+initGame();
+initBoard();
 initMedia();

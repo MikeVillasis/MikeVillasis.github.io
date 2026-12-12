@@ -1,0 +1,248 @@
+// The game layer: RavenView.
+// Toggle it (button or R) and a lens follows the pointer. Inside the lens,
+// colour returns to grey images and hidden notes ("aberrations") resolve.
+// Looking drains a meter; it refills when you stop and a little on each find.
+// Find every note and the case closes. On touch the lens sits mid-screen and
+// you scan by scrolling. Keyboard: Tab to a note to examine it.
+import { play, setSound } from './sound.js';
+
+const DRAIN_SECONDS = 20;   // full meter lasts this long
+const REGEN_SECONDS = 4;    // empty meter refills this fast
+const FIND_BONUS = 30;      // percent refilled per find
+const MIN_TO_START = 15;
+
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const noHover = window.matchMedia('(hover: none)');
+
+export function initGame() {
+    const root = document.documentElement;
+    const hud = document.querySelector('[data-hud]');
+    const lens = document.querySelector('[data-lens]');
+    const toggle = document.querySelector('[data-rv-toggle]');
+    const meterBar = document.querySelector('[data-rv-meter]');
+    const countEl = document.querySelector('[data-deductions-value]');
+    const hint = document.querySelector('[data-hud-hint]');
+    const soundBtn = document.querySelector('[data-sound-toggle]');
+    const closedPanel = document.querySelector('[data-case-closed]');
+    const closedNote = document.querySelector('[data-closed-note]');
+    const howto = document.querySelector('[data-howto]');
+    const notes = [...document.querySelectorAll('[data-ab]')];
+    const shots = [...document.querySelectorAll('[data-rv]')];
+    if (!hud || !lens || !toggle) return;
+
+    const state = {
+        on: false, meter: 100, closed: false, touch: noHover.matches,
+        x: window.innerWidth / 2, y: window.innerHeight * 0.45,
+        last: 0, raf: 0, found: new Set(),
+    };
+    const radius = () => (window.innerWidth < 720 ? 100 : 130);
+    const visible = new Set();
+
+    hud.hidden = false;
+    if (howto) howto.hidden = false;
+    render();
+
+    function say(text) { if (hint) hint.textContent = text; }
+
+    function render() {
+        if (countEl) countEl.textContent = `${state.found.size}/${notes.length}`;
+        if (meterBar) meterBar.style.transform = `scaleX(${state.closed ? 1 : state.meter / 100})`;
+        hud.classList.toggle('is-low', state.on && state.meter < 25);
+    }
+
+    // --- shots: hover blooms colour from where the pointer came in -----------
+    function setOrigin(el, e) {
+        const box = el.getBoundingClientRect();
+        if (!box.width) return;
+        el.style.setProperty('--rv-x', `${e.clientX - box.left}px`);
+        el.style.setProperty('--rv-y', `${e.clientY - box.top}px`);
+    }
+    shots.forEach((el) => {
+        // The grey layer: a copy of the image, masked with a hole (see .rv__grey).
+        const img = el.querySelector('img');
+        if (img) {
+            const grey = img.cloneNode(false);
+            grey.className = 'rv__grey';
+            grey.alt = '';
+            grey.setAttribute('aria-hidden', 'true');
+            grey.removeAttribute('fetchpriority');
+            el.append(grey);
+        }
+        el.addEventListener('pointerenter', (e) => {
+            if (!state.on && !el.classList.contains('is-revealed')) setOrigin(el, e);
+        });
+    });
+
+    // --- what is on screen ---------------------------------------------------
+    if ('IntersectionObserver' in window) {
+        const near = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) visible.add(entry.target);
+                else { visible.delete(entry.target); entry.target.classList.remove('is-lensed'); }
+            });
+        }, { rootMargin: '150px' });
+        [...notes, ...shots].forEach((el) => near.observe(el));
+
+        // Like the game, RavenView pulses on its own: marked shots bloom once.
+        const pulse = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                pulse.unobserve(entry.target);
+                setTimeout(() => bloom(entry.target), reduceMotion.matches ? 0 : 350);
+            });
+        }, { threshold: 0.6 });
+        document.querySelectorAll('[data-rv-auto]').forEach((el) => pulse.observe(el));
+    } else {
+        [...notes, ...shots].forEach((el) => visible.add(el));
+    }
+
+    function bloom(el) {
+        if (el.classList.contains('is-revealed')) return;
+        if (!el.classList.contains('is-lensed')) {
+            el.style.setProperty('--rv-x', '50%');
+            el.style.setProperty('--rv-y', '50%');
+        }
+        el.classList.remove('is-lensed');
+        el.classList.add('is-revealed');
+    }
+
+    // --- notes ---------------------------------------------------------------
+    function find(note) {
+        if (state.found.has(note)) return;
+        state.found.add(note);
+        note.classList.add('is-found');
+        state.meter = Math.min(100, state.meter + FIND_BONUS);
+        hud.classList.remove('is-bump');
+        void hud.offsetWidth;
+        hud.classList.add('is-bump');
+        play('find');
+        const left = notes.length - state.found.size;
+        if (left === 0) closeCase();
+        else say(left === 1 ? 'One note left.' : `${left} notes left. Smudges give them away.`);
+        render();
+    }
+    notes.forEach((note) => {
+        // Keyboard and screen-reader users examine a note by reaching it.
+        note.addEventListener('focus', () => find(note));
+        note.addEventListener('click', () => { if (state.on) find(note); });
+    });
+
+    function closeCase() {
+        state.closed = true;
+        root.classList.add('case-closed');
+        setOn(false, true);
+        say('Case closed. Colour is back for good.');
+        if (closedNote) closedNote.hidden = false;
+        if (closedPanel) {
+            closedPanel.hidden = false;
+            closedPanel.querySelector('[data-case-dismiss]')?.addEventListener('click', () => {
+                closedPanel.hidden = true;
+            }, { once: true });
+        }
+        setTimeout(() => play('closed'), 150);
+    }
+
+    // --- RavenView on / off --------------------------------------------------
+    function setOn(on, quiet = false) {
+        if (on && state.closed) { say('Case closed. Nothing left to find.'); return; }
+        if (on && state.meter < MIN_TO_START) { say('Recharging. Give it a second.'); return; }
+        state.on = on;
+        root.classList.toggle('ravenview', on);
+        toggle.setAttribute('aria-pressed', String(on));
+        lens.hidden = !on;
+        if (on) {
+            if (state.touch) centreLens();
+            say(state.touch ? 'Scroll to scan. Smudges hide notes.' : 'Sweep the lens. Smudges hide notes.');
+            if (!quiet) play('on');
+        } else {
+            shots.forEach((el) => el.classList.remove('is-lensed'));
+            if (!quiet) play(state.meter <= 0 ? 'empty' : 'off');
+            if (!state.closed) say(state.meter <= 0 ? 'Meter empty. Recharging.' : 'Press R to look again.');
+        }
+        loop();
+    }
+
+    function centreLens() {
+        state.x = window.innerWidth / 2;
+        state.y = window.innerHeight * 0.45;
+    }
+
+    toggle.addEventListener('click', () => setOn(!state.on));
+    document.addEventListener('keydown', (e) => {
+        if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+        const tag = e.target.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target.isContentEditable) return;
+        if (e.key === 'r' || e.key === 'R') setOn(!state.on);
+        else if (e.key === 'Escape' && state.on) setOn(false);
+    });
+    window.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') { state.touch = true; return; }
+        state.touch = false;
+        state.x = e.clientX;
+        state.y = e.clientY;
+    }, { passive: true });
+    window.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'touch' && !state.touch) { state.touch = true; centreLens(); }
+    }, { passive: true });
+    window.addEventListener('resize', () => { if (state.touch) centreLens(); });
+
+    if (soundBtn) {
+        soundBtn.addEventListener('click', () => {
+            const on = setSound(soundBtn.getAttribute('aria-pressed') !== 'true');
+            soundBtn.setAttribute('aria-pressed', String(on));
+            soundBtn.textContent = on ? 'Sound on' : 'Sound off';
+            play('find');
+        });
+    }
+
+    // --- frame loop (only runs while looking or recharging) -----------------
+    function loop() {
+        if (state.raf) return;
+        state.last = performance.now();
+        state.raf = requestAnimationFrame(frame);
+    }
+
+    function frame(now) {
+        state.raf = 0;
+        const dt = Math.min(0.1, (now - state.last) / 1000);
+        state.last = now;
+
+        if (state.on) {
+            state.meter -= (100 / DRAIN_SECONDS) * dt;
+            if (state.meter <= 0) { state.meter = 0; setOn(false); }
+        } else if (state.meter < 100) {
+            state.meter = Math.min(100, state.meter + (100 / REGEN_SECONDS) * dt);
+            if (state.meter === 100 && !state.closed && state.found.size < notes.length) say('Press R to look again.');
+        }
+
+        if (state.on) scan();
+        render();
+        if (state.on || (state.meter < 100 && !state.closed)) state.raf = requestAnimationFrame(frame);
+    }
+
+    function scan() {
+        const r = radius();
+        lens.style.setProperty('--lens-r', `${r}px`);
+        root.style.setProperty('--lens-r', `${r}px`);
+        lens.style.transform = `translate3d(${state.x - r}px, ${state.y - r}px, 0)`;
+
+        visible.forEach((el) => {
+            const box = el.getBoundingClientRect();
+            // distance from the lens centre to the nearest point of the element
+            const dx = Math.max(box.left - state.x, 0, state.x - box.right);
+            const dy = Math.max(box.top - state.y, 0, state.y - box.bottom);
+            const dist = Math.hypot(dx, dy);
+            if (el.hasAttribute('data-ab')) {
+                if (dist < r * 0.45) find(el);
+            } else if (!el.classList.contains('is-revealed')) {
+                if (dist < r) {
+                    el.style.setProperty('--rv-x', `${state.x - box.left}px`);
+                    el.style.setProperty('--rv-y', `${state.y - box.top}px`);
+                    el.classList.add('is-lensed');
+                } else {
+                    el.classList.remove('is-lensed');
+                }
+            }
+        });
+    }
+}
