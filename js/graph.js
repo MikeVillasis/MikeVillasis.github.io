@@ -125,8 +125,8 @@ export function initGraph() {
         const note = notes.find((item) => item.dataset.tool === tool);
         if (note) {
             const title = document.createElement('b');
-            title.textContent = note.querySelector('h3').textContent.replace(/^(\d+)/, '$1 · ');
-            status.replaceChildren(title, note.querySelector('p').textContent.replace(/\s+/g, ' ').trim());
+            title.textContent = note.querySelector('h3').textContent.trim().replace(/^(\d+)\s*/, '$1 · ');
+            status.replaceChildren(title, ' ', note.querySelector('p').textContent.replace(/\s+/g, ' ').trim());
         } else {
             status.textContent = idleText;
         }

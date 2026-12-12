@@ -23,7 +23,7 @@ export function initPalette() {
     const openers = [...document.querySelectorAll('[data-palette-open]')];
 
     const sections = [...document.querySelectorAll('.tabs a[href^="#"]')].map((a) => ({
-        label: a.textContent.replace(/^\d+/, '').trim(), n: a.querySelector('.n')?.textContent ?? '', href: a.getAttribute('href'), hint: 'section',
+        label: a.textContent.trim().replace(/^\d+\s*/, ''), n: a.querySelector('.n')?.textContent ?? '', href: a.getAttribute('href'), hint: 'section',
     }));
     const groups = [
         ['Sections', [{ label: 'Top', n: '00', href: '#top', hint: 'section', words: 'home start hero' }, ...sections]],
@@ -57,9 +57,9 @@ export function initPalette() {
                 a.href = item.href;
                 a.tabIndex = -1;
                 if (item.blank) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
-                if (item.n) { const n = document.createElement('span'); n.className = 'pal-n'; n.textContent = item.n; a.append(n); }
+                if (item.n) { const n = document.createElement('span'); n.className = 'pal-n'; n.textContent = item.n; a.append(n, ' '); }
                 a.append(item.label);
-                if (item.hint) { const hint = document.createElement('small'); hint.textContent = item.hint; a.append(hint); }
+                if (item.hint) { const hint = document.createElement('small'); hint.textContent = item.hint; a.append(' ', hint); }
                 li.append(a);
                 list.append(li);
                 options.push(li);

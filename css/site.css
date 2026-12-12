@@ -54,6 +54,7 @@ kbd {
 .skip { position: absolute; left: 16px; top: -60px; z-index: 40; background: var(--gold); color: #000; padding: 8px 12px; font-weight: 600; }
 .skip:focus { top: 12px; }
 html:not(.js) .js-only { display: none; }
+@media (hover: none) { .js-only { display: none; } }
 
 /* ---------- neon ---------- */
 /* A sign is a rounded tube outline with lit text. --c is the gas colour. */
@@ -212,15 +213,16 @@ h1 { margin: 12px 0 14px; }
 .btn-main:hover { background: #fff; border-color: #fff; color: #000; box-shadow: 0 0 18px rgba(255, 255, 255, .45); }
 .btn[target="_blank"]::after { content: "\2197"; margin-left: .5em; }
 
-/* one line of what the job is, linking down to the graph */
-.teaser { display: block; margin-top: 30px; text-decoration: none; color: var(--mid); width: fit-content; max-width: 100%; }
-.teaser-k { display: block; font: 500 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin-bottom: 8px; }
-.teaser-k::after { content: " \2193"; color: var(--gold); }
-.teaser:hover .chain span { border-color: var(--mid); }
-.chain { display: flex; flex-wrap: wrap; gap: 6px; font: 500 12px var(--mono); letter-spacing: .06em; color: var(--fg); }
-.chain span { border: 1px solid var(--line2); padding: 6px 9px; background: var(--panel); white-space: nowrap; transition: border-color .15s; }
-.chain span + span::before { content: "\2192\00a0"; color: var(--dim); }
-.chain .cs { border-color: var(--gold); color: var(--gold); }
+/* three ways in, for the reader who has 30 seconds */
+.starts { list-style: none; margin: 28px 0 0; padding: 0; max-width: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); }
+.starts li { margin: 0; }
+.starts li + li { border-left: 1px solid var(--line); }
+.starts a { display: block; height: 100%; padding: 11px 12px 12px; text-decoration: none; color: var(--mid); font-size: 13px; line-height: 1.4; transition: background-color .15s; }
+.starts a:hover { background: var(--panel); color: var(--fg); }
+.starts a:focus-visible { outline-offset: -2px; }
+.starts .k { display: block; font: 500 10.5px/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+.starts b { display: block; font: 600 19px/1.15 var(--display); letter-spacing: .05em; text-transform: uppercase; color: #fff; margin: 3px 0 4px; }
+.starts b::after { content: "\2193"; color: var(--gold); margin-left: 8px; font: 500 13px var(--mono); vertical-align: .1em; }
 
 /* ---------- Details panel (hero facts) ---------- */
 .details {
@@ -348,6 +350,7 @@ tr:last-child td { border-bottom: 0; }
 .shot img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border: 1px solid var(--line2); background: var(--panel); }
 .shot img.paper { object-fit: cover; object-position: left top; background: #fff; }
 figcaption { font-size: 13.5px; line-height: 1.45; color: var(--mid); margin-top: 7px; }
+.cap { display: block; }
 .tag { display: block; font: 500 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin-bottom: 2px; }
 .tag.gold { color: var(--gold); } .tag.red { color: var(--red); } .tag.violet { color: var(--violet); }
 .screen { aspect-ratio: 16/9; border: 1px solid var(--line2); background: #000; margin: 12px 0 10px; }
@@ -364,11 +367,10 @@ figcaption { font-size: 13.5px; line-height: 1.45; color: var(--mid); margin-top
 .g-title svg { color: var(--gold); }
 
 /* ---------- pipeline graph ---------- */
-.g-legend { display: inline-flex; align-items: center; gap: 6px; font: 500 11px/1 var(--mono); letter-spacing: .06em; color: var(--mid); }
+.g-legend { display: inline-flex; align-items: center; gap: 16px; font: 500 11px/1 var(--mono); letter-spacing: .06em; color: var(--mid); }
+.g-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .g-legend i { width: 10px; height: 10px; border-radius: 2px; border: 1px solid var(--line2); background: var(--panel2); }
-.g-legend i + * { margin-right: 8px; }
 .g-legend .k-own { border-color: var(--gold); box-shadow: inset 3px 0 0 var(--gold); }
-.g-legend .k-app { margin-left: 10px; }
 .g-step { display: inline-flex; align-items: center; gap: 2px; font: 500 12px/1 var(--mono); letter-spacing: .06em; color: var(--mid); }
 .g-step span { min-width: 104px; text-align: center; }
 .g-step button, .seg button, .s2m-play {
@@ -402,7 +404,7 @@ figcaption { font-size: 13.5px; line-height: 1.45; color: var(--mid); margin-top
     position: relative; z-index: 2; display: block; text-align: left; min-width: 0; margin: 0;
     background: var(--panel2); border: 1px solid var(--line2); border-radius: 6px; padding: 8px 10px 9px 12px;
     font: 400 12.5px/1.35 var(--body); color: var(--mid);
-    transition: border-color .2s, box-shadow .2s, opacity .2s, background-color .2s;
+    transition: border-color .2s, box-shadow .2s, filter .2s, background-color .2s;
 }
 .g-node b { display: block; font: 600 16px/1.15 var(--display); letter-spacing: .05em; text-transform: uppercase; color: #fff; }
 .g-node > span { display: block; margin-top: 3px; }
@@ -435,7 +437,7 @@ button.g-frame-title:hover { color: #fff; }
 .g-status b { font: 600 16px/1.2 var(--display); letter-spacing: .05em; text-transform: uppercase; color: var(--gold); margin-right: 8px; }
 
 /* selection: the active tool's nodes and wires stay lit, the rest step back */
-.g-canvas.has-active .g-node:not(.is-on) { opacity: .4; }
+.g-canvas.has-active .g-node:not(.is-on) { filter: brightness(.5) saturate(.5); }
 .g-canvas.has-active .g-engine:not(.is-on) { border-color: var(--line2); }
 .g-canvas.has-active .g-wires .w:not(.is-on), .g-canvas.has-active .g-wires circle:not(.is-on) { opacity: .3; }
 .g-canvas.has-active .g-wires .p:not(.is-on) { opacity: 0; animation: none; }
@@ -635,8 +637,10 @@ footer p { max-width: none; margin-bottom: 6px; }
     .hero .actions .first { flex-basis: 100%; }
     .hero .actions .btn { width: 100%; padding-inline: 8px; letter-spacing: .06em; }
     .hero .actions li:not(.first) .btn::after { display: none; }
-    .bar-resume, .jump span, .jump kbd { display: none; }
-    .jump { padding: 0 10px; margin-left: 4px; }
+    .jump { display: none; }
+    .bar-resume { padding: 0 10px; }
+    .starts { grid-template-columns: 1fr; margin-top: 20px; }
+    .starts li + li { border-left: 0; border-top: 1px solid var(--line); }
     .tabs a { padding-inline: 9px; font-size: 15.5px; }
     .mark { margin-right: 4px; }
     section.block { padding-block: 28px 30px; }

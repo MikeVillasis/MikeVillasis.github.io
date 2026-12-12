@@ -18,7 +18,7 @@ function initRuns(board) {
             panel.classList.toggle('is-active', on);
             panel.inert = !on;   // the hidden run is out of the tab order and the accessibility tree
         });
-        board.dataset.run = run;
+        board.dataset.showing = run;
         if (animate && !reducedMotion()) {
             // the game rewinds the scene between the two runs
             runs.classList.remove('is-rewinding');
