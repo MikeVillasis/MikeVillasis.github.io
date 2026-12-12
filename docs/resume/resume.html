@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Miguel Villasis Miranda - Resume</title>
+<style>
+  @page { size: Letter; margin: 0.4in 0.5in; }
+  * { box-sizing: border-box; }
+  html { font-size: 9.1pt; }
+  body { margin: 0 auto; max-width: 7.5in; font-family: Arial, Helvetica, "Liberation Sans", sans-serif; color: #000; line-height: 1.27; background: #fff; }
+  a { color: inherit; text-decoration: none; }
+  h1 { font-size: 19pt; margin: 0; letter-spacing: .02em; }
+  .role { font-size: 11.5pt; font-weight: 700; color: #1f4b7a; margin: 1pt 0 3pt; }
+  .contact { margin: 0; font-size: 9.2pt; }
+  h2 { font-size: 10pt; letter-spacing: .09em; text-transform: uppercase; color: #1f4b7a; border-bottom: 1px solid #1f4b7a; margin: 7.5pt 0 3.5pt; padding-bottom: 1pt; }
+  p { margin: 0 0 3pt; }
+  .job { display: flex; justify-content: space-between; gap: 12pt; margin: 4.5pt 0 1.5pt; }
+  .job:first-of-type { margin-top: 0; }
+  .job span:last-child { white-space: nowrap; }
+  ul { margin: 0; padding-left: 13pt; }
+  li { margin: 0 0 1.6pt; }
+  @media screen { body { padding: 32px 24px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Miguel ("Mike") Villasis Miranda</h1>
+  <p class="role">Unreal Engine Tools &amp; Pipeline Programmer</p>
+  <p class="contact">Vancouver, BC · Canadian PR (also Mexican citizen, eligible for US TN visa) · <a href="mailto:miguelvillasism@gmail.com">miguelvillasism@gmail.com</a> · <a href="tel:+16044045106">+1 604 404 5106</a></p>
+  <p class="contact"><a href="https://www.linkedin.com/in/miguel-villasismiranda/">linkedin.com/in/miguel-villasismiranda</a> · <a href="https://mikevillasis.github.io/">mikevillasis.github.io</a> · <a href="https://www.imdb.com/name/nm13754785/">imdb.com/name/nm13754785</a></p>
+</header>
+
+<h2>Summary</h2>
+<p>Unreal Engine tools and pipeline programmer with 6 years of production experience building editor tools, engine extensions and DCC-to-engine pipelines in C++, Slate and Python for Netflix animated series made in UE5. I own Mainframe Studios' Windows pipeline end to end, from custom engine builds to artist-facing tools, and I build systems that let artists move fast without calling an engineer.</p>
+
+<h2>Experience</h2>
+<p class="job"><span><strong>Mainframe Studios</strong>, Vancouver: <em>Game Engine Pipeline TD</em></span><span>Sep 2022 – Present</span></p>
+<ul>
+  <li><strong>Own the studio's Windows pipeline end to end</strong>: Rez/Batch/PowerShell environment wrappers, tool distribution, and custom Unreal Engine source builds (C++ engine changes) for Windows and Linux, supporting up to 10+ artists at a time across UE, Blender, Substance Painter and Harmony.</li>
+  <li><strong>Architected a native Slate/C++ UI framework</strong> that replaces UMG/Blueprint tool UIs ahead of UE6; it now hosts every shot and set-section import tool for Maya and Blender publishes.</li>
+  <li><strong>Designed the C++ "Shot Container" data asset system</strong> managing thousands of shots per show; a Python bridge caches external repo data in-engine, removing repeated Python queries and keeping the editor responsive.</li>
+  <li><strong>Made large FBX background imports 2× faster</strong>, cutting import time in half for environment artists.</li>
+  <li><strong>Maintain USD and FBX importers/exporters</strong>, handling coordinate-system and matrix conversions between Maya, Nuke, Gaffer and Unreal so scene layout survives every hand-off.</li>
+  <li><strong>Automated Level Sequence and Movie Render Queue workflows</strong> from import to render (C++, Python, Blueprints) and extended Movie Render Pipeline.</li>
+  <li><strong>Primary technical contact for show supervisors</strong>; integrated Perforce and ShotGrid with Unreal; wrote the tool documentation artists actually use.</li>
+</ul>
+<p class="job"><span><strong>Mainframe Studios</strong>, Vancouver: <em>UE Jr Pipeline TD</em></span><span>Jan 2021 – Aug 2022</span></p>
+<ul>
+  <li>Built and maintained UE pipeline tools and plugins (C++, Python, Blueprints): AI-driven traffic for a large city environment, automatic turntable level generation, and layout folder setup for asset management.</li>
+</ul>
+<p class="job"><span><strong>Poktapok Studios</strong>, Mexico City: <em>Game Development Intern</em></span><span>Sep 2018 – Jan 2019</span></p>
+<ul>
+  <li>Gameplay programming and debugging in Unity/C#.</li>
+</ul>
+
+<h2>Credits (UE5, Game Engine Pipeline Developer)</h2>
+<p>Unicorn Academy S1–S2 (Netflix) · Barbie and Stacie to the Rescue (Netflix) · Barbie: It Takes Two (Netflix) · Super Kitties S3 · Xbox × Mattel Brick Shop launch trailer · additional projects under NDA</p>
+
+<h2>Projects</h2>
+<ul>
+  <li><strong>Sketch to Mesh</strong>: Blender add-on (Python). Turns a hand-drawn sketch into a UE-ready mesh with LODs, UCX collision, optional Rigify/UE skeleton, versioned iterations, FBX export and headless Unreal import. Orchestrates Claude Code agents. Evaluated and dropped local 3D models (TripoSR, Hunyuan3D, Qwen2.5-VL) partly over licence terms.</li>
+  <li><strong>Detective Ma</strong>: solo, Epic AI MegaJam 2026, UE 5.9. Noir FPS mystery where each level is played twice: your first run is recorded and replayed while you solve the "true" case with limited truth-vision. I did the game design and C++ architecture and directed Claude Code agents for implementation. <a href="https://mikebellamy.itch.io/detective-ma">mikebellamy.itch.io/detective-ma</a></li>
+  <li><strong>Unworthy Roses</strong>: online co-op action game, UE (VFS). Programmer and project manager for a team of 9. Built the C++ interaction interface that level designers used in Blueprints, plus EQS-gated combat doors, co-op puzzles and all UI.</li>
+</ul>
+
+<h2>Skills</h2>
+<p>C++17, Python, C# · Unreal Engine 5 (Slate, UMG, editor modules, Movie Render Queue/Pipeline, Sequencer, Automation System, source builds) · USD, FBX, Gaffer, Rez · Maya, Blender, Substance Painter, Nuke · Perforce, Git · Windows, Linux · AI-assisted development (Claude Code, Unreal MCP)</p>
+
+<h2>Education</h2>
+<p>Game Design Diploma (Honours), Vancouver Film School, 2020 · Post-Degree, Graphics Simulation (Honours), Universidad Panamericana, 2019 · B.S. Digital Animation Engineering, Universidad Panamericana, 2018</p>
+
+<h2>Languages</h2>
+<p>English (IELTS 8.5) · Spanish (native)</p>
+</body>
+</html>
